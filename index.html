@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>历届XX后：谁才是天选渡劫人</title>
+<meta name="description" content="你是哪个后？进群见见历朝历代和你同后的人。三次选择，看看你是卷王、躺平家还是整顿大师。">
+<meta property="og:title" content="历届XX后：谁才是天选渡劫人">
+<meta property="og:description" content="60后到00后都有，三次选择，看看你怎么渡劫。">
+<style>
+:root{--c:#3a0ca3;--ink:#17162b;--bg:#e9ebf7;--sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-tap-highlight-color:transparent}
+#app{max-width:480px;margin:0 auto;min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+button:focus-visible{outline:3px solid #ff5d3a;outline-offset:2px}
+.hero{background:var(--ink);color:#fff;padding:calc(26px + env(safe-area-inset-top)) 18px 22px}
+h1{font-size:40px;line-height:1.15;font-weight:900;letter-spacing:-.01em}
+.hero p{margin-top:10px;color:#cfd0ea}
+.hero b{color:#ffcf3f}
+.back{min-height:40px;font-size:14px;margin:-10px 0 4px;padding-right:16px}
+.pick{background:var(--ink);color:#fff;min-height:100vh;padding:calc(30px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.pick p{color:#cfd0ea;margin-bottom:8px}
+.gen{flex:1;min-height:88px;border-radius:18px;padding:0 18px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.gen:active{transform:scale(.98)}
+.gen strong{font-size:54px;line-height:1;font-weight:900;letter-spacing:-.04em;white-space:nowrap}
+.gen span{text-align:right}.gen b{display:block;line-height:1.4}.gen small{font-size:13px;color:#ffffffd9}
+.pick .fn{font-size:13px;line-height:1.55;color:#aeb0d0;margin:8px 0 0}.fn.dark{font-size:13px;line-height:1.55;color:#5b5d7c;margin-top:18px}
+.chat{padding:16px 14px 110px}
+.sys{text-align:center;font-size:13px;color:#5b5d7c;margin:6px 0 14px}
+.msg{display:flex;gap:10px;width:100%;margin-bottom:14px;align-items:flex-start}
+.av{flex:none;width:50px;height:50px;border-radius:12px;color:#fff;font-weight:900;font-size:17px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.msg small{display:block;font-size:13px;color:#5b5d7c;margin-bottom:3px}
+.bub{display:inline-block;background:#fff;border-radius:4px 14px 14px 14px;padding:9px 13px;line-height:1.5}
+.msg:active .bub{background:#ffe9a8}
+.msg.me{flex-direction:row-reverse}
+.msg.me>div:last-child{text-align:right}
+.msg.me .bub{background:#ffcf3f;border-radius:14px 4px 14px 14px;text-align:left}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#e9ebf700,#e9ebf7 30%)}
+.dock button{max-width:452px;margin:0 auto}
+.big{display:block;width:100%;min-height:54px;border-radius:14px;background:#ff5d3a;color:#17162b;font-weight:800;font-size:18px;text-align:center}
+.big.w{background:#fff;color:var(--ink);margin-top:10px}
+.life{background:var(--c);color:#fff;min-height:100vh;padding:calc(16px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.top button{min-height:40px;padding-right:16px}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:5px;border-radius:3px;background:#ffffff55}.dots i.on{background:#fff}
+.yr{font-size:min(36vw,172px);font-weight:900;line-height:.95;letter-spacing:-.06em;margin:16px 0 8px -6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{font-weight:700;color:#ffe08a}
+.life h2{font-size:28px;line-height:1.3;font-weight:900;margin:4px 0 8px}
+.life .t{font-size:17px}
+.facts{margin-top:18px;border-top:1px solid #ffffff55}
+.facts div{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #ffffff33}
+.facts span{flex:none;width:72px;color:#ffffffcc;font-size:14px;line-height:1.85}
+.foot{margin-top:auto;padding-top:24px}
+.opt{display:block;width:100%;min-height:56px;background:#fff;color:var(--ink);border-radius:14px;padding:13px 16px;margin-top:10px;font-weight:700}
+.opt:active,.big:active{transform:scale(.98)}
+.pop{animation:p .35s cubic-bezier(.2,1.3,.5,1)}
+@keyframes p{from{transform:translateY(14px) scale(.97);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+.res{background:#fff;color:var(--ink);border-radius:18px;padding:18px;margin-top:20px;font-size:18px}
+.res small{display:block;font-size:14px;color:#5b5d7c;margin-bottom:4px}
+#card{display:block;width:100%;border-radius:14px;margin-top:8px}
+.tip{text-align:center;margin:12px 0;font-size:15px}
+</style>
+</head>
+<body><div id="app"></div>
+<script>/* qrcode-generator, (c) 2009 Kazuhiko Arase, MIT License */var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+<script>
+"use strict";
+/* 想改剧本就改这里。每届：y 出生年，era 时代，who 身份，c 主题色，bad 渡劫指数(1-5)，
+   say 群聊发言，mate 同届名人，pop 在册人口，end 走完一生时的结语，
+   n 三次选择：[公元年份, 标题, 情境, [卷的选项, 结果], [躺的选项, 结果], [整顿的选项, 结果]]
+   结果以 † 开头，表示人生在这里提前结束。 */
+const C=[
+{y:0,era:"新莽",who:"长安卖饼人家的孩子",c:"#7a3b1e",bad:5,say:"先说明一下，公元没有0年，我连出生年份都是假的",mate:"阴丽华",pop:"公元2年在册约5959万人",end:"你一辈子用过的钱，比别人听过的还多。",
+n:[[14,"钱又作废了","王莽又改了货币。你攒了三年的零花钱，一夜之间成了手工艺品。",["连夜背熟新币汇率","全街只有你算得清账，十四岁当上了掌柜。"],["以物换物，懒得算","你用饼换柴，用柴换鞋，提前实现了无现金社会。"],["偷偷用旧钱","你和摊主对了一下眼神，成交。整条街都这么干。"]],
+[23,"长安城破了","起义军打进长安，皇帝躲上了渐台。你今年二十三岁。",["趁乱卖饼给两边","双方都吃过你的饼，所以双方都没砸你的摊。"],["躲进地窖睡觉","一觉醒来换了朝代，你伸了个懒腰。"],["跟着冲进宫里","†你想去看看皇帝长什么样。人太多了，没挤出来。"]],
+[39,"刘秀来量地了","朝廷要清查土地和年龄，官吏见到豪强就绕着走，专量你家。",["全家如实申报","你家成了模范户，也成了纳税大户。"],["说自己不在家","你在门里喊：家里没人。官吏竟然走了。"],["当面质问为何不查豪强","这事后来闹到了皇帝那里。你出名了，也搬家了。"]]]},
+{y:100,era:"东汉",who:"洛阳抄书匠的儿子",c:"#5b2c6f",bad:3,say:"你们35岁被优化？我们满40岁才准入职",mate:"陈寔、皇甫规",pop:"105年在册约5326万人",end:"你等了四十年资格，然后发现还要面试。",
+n:[[120,"一种叫纸的东西","客户说竹简太重，想用纸。你爹说纸这玩意儿长不了。",["苦练在纸上写小字","你接单接到手软，成了洛阳第一批数码转型人才。"],["继续刻竹简","你说这叫复古。两千年后，考古学家感谢了你。"],["把竹简全当柴卖了","你爹气得三天没说话，第四天来找你借纸。"]],
+[132,"孝廉限年四十","朝廷出了新规：举孝廉，原则上要年满四十。你三十二。",["再准备八年","你备考的笔记，被后人误认为一门学问。"],["回家种地","种着种着你发现，晒太阳也是一种德行。"],["上书说自己是当代颜回","新规真有破格条款。考官问你闻一知几，你答：一。"]],
+[138,"地动仪响了","铜龙吐了珠，可洛阳没人觉得晃。大家都说张衡的机器坏了。",["熬夜算方位","几天后陇西来报，真的地震了。你激动得比张衡还大声。"],["没感觉，接着睡","你是对的，洛阳确实没震。"],["当场打赌它是准的","信使到的那天，你赢走了整个太学的午饭。"]]]},
+{y:200,era:"三国",who:"颍川寒门子弟",c:"#8c1c13",bad:5,say:"在座各位，有谁的童年是在三个国家之间搬家的",mate:"姜维、刘禅、司马师",pop:"三国在册合计只有约767万人",end:"三国你都熬过了，可惜没熬到它们合并。",
+n:[[220,"九品中正制上线","选官先看家世，再看品行，最后看你。你家往上数三代，都姓穷。",["拼命经营名声","你让梨、哭竹、卧冰都试了，终于评上下中。"],["接受自己是下品","下品也有下品的好，没人找你开会。"],["自己编一本家谱","你把祖先写成了黄帝。中正官说，他家也是。"]],
+[234,"五丈原","你被征去当魏兵。诸葛亮送来一套女装，主帅笑着收下，就是不打。",["天天请战","将军夸你勇敢，让你去多挖一条壕沟。"],["陪着主帅苟","你在渭水边晒了一百多天太阳，全军最大的伤是晒伤。"],["夜里去摸蜀营","†你摸到了。他们也醒着。"]],
+[249,"高平陵","司马懿装病多年，今天忽然不装了。城门关了，你得选一边。",["连夜去司马家表忠心","门口排队的人已经拐了两条街。"],["关门，就说病了","满城都在装病，这招还是跟司马懿学的。"],["劝曹爽带皇帝去许昌","他想了一夜，说当个富家翁也不错。你当场搬了家。"]]]},
+{y:300,era:"两晋",who:"洛阳小官家的孩子",c:"#1f4e5f",bad:5,say:"十一岁，首都没了。你们继续",mate:"王羲之",pop:"280年在册约1616万人",end:"你从北走到南，把故乡走成了一个形容词。",
+n:[[311,"洛阳没了","永嘉五年，都城陷落。你十一岁，跟着人流往南走。",["背着妹妹走完全程","你走坏了六双草鞋，妹妹只记得路上有糖。"],["跟着最胖的大叔走","你判断他一定知道哪里有吃的。你是对的。"],["半路自己带队","十一岁的你管着三十个人，靠的是嗓门大。"]],
+[317,"在建康办暂住","朝廷在江南重新开张，北方来的人要另外登记。邻居听不懂你说话。",["三个月学会吴语","你砍价时，已经没人听得出你是外地人。"],["只在老乡圈里混","你们在南方盖了一个一模一样的村，名字都没换。"],["教江南人说洛阳话","后来士族都以洛阳腔为荣，你收起了学费。"]],
+[353,"兰亭聚会","三月三，王羲之请客。酒杯顺水漂下来，停在谁面前谁写诗。",["当场写出两首","你的诗收进了集子，没人看，因为序写得太好。"],["写不出，罚酒三杯","那天有十几个人没写出来，你们坐成了一桌。"],["把酒杯推给下家","你推得很隐蔽，只有王羲之看见了，他笑了一下。"]]]},
+{y:400,era:"南朝宋",who:"京口的织布姑娘",c:"#2f5233",bad:3,say:"我同乡从卖草鞋干到了皇帝，别问，问就是内卷",mate:"刘义庆、拓跋焘",pop:"464年刘宋在册约469万人",end:"你见过草鞋变成龙袍，也见过龙袍跑得比草鞋快。",
+n:[[420,"同乡当皇帝了","刘裕登基。他当年在你家门口卖过草鞋，还欠你爹两文钱。",["织一匹布进贡","宫里回赐了两匹，你爹说这才叫还钱。"],["照常过日子","皇帝换了，织机的声音没换。"],["拿着欠条去要账","†守门的不信。你说得太大声了。"]],
+[430,"有人带队砍山","诗人谢灵运带几百人开山修路，只为看风景，官府以为来了山贼。",["给他做登山木鞋","鞋齿可以拆，上山去前齿，下山去后齿。你卖爆了。"],["跟着去看风景","你没看懂他的诗，但那天的云你记了一辈子。"],["要求他赔自家菜地","他写了首诗赔你。你说，还是给钱吧。"]],
+[450,"对岸全是骑兵","皇帝想封狼居胥，结果北魏一路打到了长江北岸。",["连夜织军衣","你织了三十天，对岸退兵了，你睡了三天。"],["收拾包袱往南走","你的包袱从来没拆开过，这叫经验。"],["爬上城头骂阵","江面太宽，对面只看见一个很激动的人。"]]]},
+{y:500,era:"南朝梁",who:"建康城的穷书生",c:"#a14a00",bad:4,say:"我们皇帝辞职出家，公司众筹把他买回来，三次",mate:"萧统、侯景",pop:"南梁没有留下可靠的户口数",end:"你信过佛，信过文章，最后最信的是存粮。",
+n:[[522,"太子在编《文选》","昭明太子要编一部历代好文章。你连夜写了一篇，想投稿。",["改到第二十稿","编辑回信：文章很好，可惜本书只收已故作者。"],["等死后再投","这是全城唯一符合投稿要求的思路。"],["自己编一本《落选》","收录全是退稿，销量比你想的好很多。"]],
+[529,"皇帝又出家了","梁武帝住进同泰寺不肯回来，大臣们凑了一亿钱赎他。",["跟着捐了一个月饭钱","功德簿上有你的名字，在第四千多行。"],["也去寺里住几天","素斋不错，你胖了两斤。"],["问能不能不赎","全场安静。后来很多人私下说，他们也这么想。"]],
+[548,"侯景打来了","同届同学侯景带兵围了建康。城里十几万人，粮食越来越少。",["上城墙守夜","你守过了最长的冬天，后来再也不嫌饭硬。"],["靠存粮苟着","你早年囤的那缸米，是你这辈子最好的文章。"],["夜里翻墙出城","你掉进护城河，顺水漂到了下一个人生阶段。"]]]},
+{y:600,era:"隋唐",who:"太原马夫的儿子",c:"#0f5e56",bad:2,say:"地狱开局，天胡后期。建议大家熬到27岁再看",mate:"长孙皇后、玄奘",pop:"609年在册约4602万人",end:"你出生在隋，老在贞观，是群里少数敢说赶上了的人。",
+n:[[617,"太原起兵","隔壁李家忽然招人，说要去长安办点事。你十七岁。",["第一个报名","你喂的马，后来有一匹刻在了石头上。"],["留下来看马厩","人都走了，马厩很安静，你成了太原首席马夫。"],["问有没有股份","对方愣了一下，给你记了一笔。后来真的兑现了。"]],
+[629,"有个和尚要偷渡","朝廷禁止出关，可这位叫玄奘的僧人非要去西边。他问你路。",["连夜画好地图","你标了水源，也标了妖怪。水源是真的。"],["劝他别去了","他点点头，第二天还是走了。"],["陪他走到玉门关","你在关口哭了一场，回来跟人讲，越讲猴子越多。"]],
+[645,"他回来了","十几年后他带回六百多部经，长安万人空巷，译场招人。",["报名抄经","你抄了十年，字越来越好，腰越来越差。"],["在路边看热闹","你跟旁边的人说，这路是我指的。没人信。"],["建议写成游记","书真的写了。你强烈建议加一只猴子，被拒。"]]]},
+{y:700,era:"大唐",who:"长安绣坊的女儿",c:"#b3261e",bad:3,say:"前五十年别羡慕，后面的别问",mate:"李白、王维",pop:"755年在册约5292万人",end:"你见过最亮的长安，所以后来的灯都显得暗。",
+n:[[725,"开元盛世","米价便宜，胡饼很香，长安流行穿男装骑马。你二十五岁。",["把绣坊开到西市","波斯商人一次订了三百件，你学会了用波斯语催款。"],["天天骑马逛曲江","你的裙子上沾满了花粉，那几年好像一直是春天。"],["穿男装去听人讲诗","有个姓王的年轻人弹琵琶，你鼓掌鼓得最响。"]],
+[744,"同学李白被辞退了","他从宫里出来，拿了一笔遣散费，在酒楼说要请客。",["给他绣一件新袍子","他第二天拿去换了酒。你一点都不意外。"],["陪他喝到天亮","你是那晚唯一记得他写了什么的人，可你也忘了。"],["劝他别写辞职诗","他写了。全长安都会背了。"]],
+[756,"叛军快到了","皇帝天没亮就走了，没通知你。你五十六岁。",["带全坊姐妹出城","三十几个人一个没丢，这是你最好的一件绣品。"],["老了，不走了","你把门板卸下来又装上，守着一屋子丝线。"],["追上去要去年的货款","宫里还欠你八十匹绣。你追到了马嵬，没好意思开口。"]]]},
+{y:800,era:"晚唐",who:"屡试不第的长安考生",c:"#4a4e69",bad:4,say:"别人考研，我考到朝廷都快没了",mate:"杜牧",pop:"820年在册约1576万人",end:"盛唐你没赶上，但盛唐的房租你交了。",
+n:[[819,"佛骨进长安","全城疯狂迎佛骨，韩愈上书反对，差点没命。你也写了一篇作文。",["改成赞美佛骨","考官点了个赞，然后把名额给了亲戚。"],["去排队看佛骨","人太多，你只看到了前面人的后脑勺。"],["转发韩愈并点赞","他被贬潮州，你被禁考三年。潮州的鳄鱼也很慌。"]],
+[835,"甘露之变","有人说宫里石榴树上降了甘露，请大家去看。街上忽然关门了。",["照常去上班","†你从不迟到。那天迟到就好了。"],["请了病假","你这辈子最明智的一次躺平。"],["去打听甘露甜不甜","守门的让你快跑。你跑掉了一只鞋。"]],
+[845,"全国拆寺庙","皇帝下令毁佛，二十多万僧尼还俗，就业市场一下子挤满了人。",["办还俗再就业培训班","第一课：怎么和人吵架。学员进步很慢。"],["收留一位老和尚","他教你打坐，你教他吃肉。最后你学会了。"],["把小佛像埋进后院","一千多年后，一个考古队在你家后院欢呼。"]]]},
+{y:900,era:"五代",who:"汴梁街头卖面的",c:"#3d405b",bad:5,say:"我没搬过家，但换过七个国号",mate:"郭威、耶律德光",pop:"960年宋初只有约97万户",end:"唐、梁、唐、晋、汉、周、宋，你的面汤一直没换。",
+n:[[923,"又改朝换代了","梁没了，新来的还叫唐。你的招牌写的是大梁第一面。",["连夜重做招牌","从此你学聪明了，招牌只写一个字：面。"],["遮住梁字接着卖","顾客问大什么第一面，你说你猜。"],["挂出历代老店","你把每个朝代的名字都刻上，成了打卡点。"]],
+[936,"皇帝认了个爹","石敬瑭割了幽云十六州，认契丹皇帝当父亲，而这位父亲比他小十岁。",["照样给官兵煮面","他们边吃边叹气，那天的面都咸了。"],["当没听见","你耳朵不好，是这些年练出来的。"],["推出父子面","一碗大，一碗小，小的那碗叫爹。第三天被查封。"]],
+[960,"有人披上了黄袍","赵匡胤喝多了，醒来发现自己成了皇帝。你六十岁，很淡定。",["给新朝送一锅面","他说好吃。这是你听七个朝代说过的同一句话。"],["先观望两年","你说按经验，不急着换招牌。这次你错了。"],["开盘赌它撑几年","你押了十年。它撑了三百多年。"]]]},
+{y:1000,era:"北宋",who:"成都布商的儿子",c:"#2a6f97",bad:1,say:"呃，我们这届还挺好的，就不发言了",mate:"欧阳修、包拯（999年，差一点）",pop:"1006年在册约1628万口",end:"你运气太好，群里没人愿意跟你说话。",
+n:[[1023,"官方发纸币了","铁钱太重，买匹布要扛一麻袋。官府设了益州交子务。",["研究防伪花纹","你成了全城第一个验钞的，眼神越来越犀利。"],["终于不用扛钱了","你的腰感谢大宋。"],["问能不能无限印","官员说当然不能。后来他们忘了这句话。"]],
+[1043,"庆历新政","范仲淹要改革，各地兴办学校。你四十三岁，忽然想读书。",["跟儿子同班上学","他装作不认识你，考试时又来抄你的。"],["坐在后排打瞌睡","先生叫醒你，你答：先天下之困而困。"],["上书支持裁冗官","新政一年多就停了，你的信被裁了。"]],
+[1057,"史上最卷考场","你五十七岁进京赶考。隔壁坐着苏轼、苏辙、曾巩、程颢、张载。",["拼尽全力写完","你落榜了，但落在这一榜，能吹一辈子。"],["看看考场就回家","你说自己是陪考，陪的是中国文学史。"],["跟苏轼借墨","他借了，还问你成都哪家肘子好吃。"]]]},
+{y:1100,era:"两宋之交",who:"汴京酒楼的女儿",c:"#6a040f",bad:5,say:"二十七岁之前我以为自己活在画里，真的是画里",mate:"岳飞、宋高宗",pop:"1110年在册约4673万口",end:"你把汴京的味道带到了南方，那是一座城最后的地图。",
+n:[[1120,"清明上河图同款生活","夜市开到三更，外卖随叫随到。有位画师天天来写生。",["推出二十四时辰营业","全城第一家不打烊的店，累的是你。"],["坐在门口当背景","一千年后，很多人对着放大镜看过你。"],["让画师把招牌画大点","他画了，还没收广告费。"]],
+[1127,"靖康","城破了，两位皇帝都被带走。你二十七岁，手里只剩一把锅铲。",["带着菜谱南下","锅可以再买，火候在你手里。"],["跟着人群走","走到江边你回头看，什么都看不见了。"],["留下来守店","你守了三年，最后还是把钥匙埋在了树下。"]],
+[1142,"西湖边","临安的酒楼坐满了人，大家说这里像汴京。隔桌有人提起岳飞，又停住了。",["把店开成临安第一","宋嫂鱼羹在你对门，你们较劲了二十年。"],["关店，去湖边坐着","湖很美，你一直觉得它少了点什么。"],["墙上写满江红要还我河山","你被请去喝茶。回来后，那面墙没有人擦。"]]]},
+{y:1200,era:"南宋",who:"临安跑腿小哥",c:"#006d77",bad:4,say:"家人们，北边的邻居换了一个，更能打了",mate:"秦九韶、蒙哥",pop:"1223年在册约2832万口",end:"你跑了一辈子单，最后一单送给了历史。",
+n:[[1220,"临安外卖员","酒楼的菜能送到船上。你二十岁，熟悉每一座桥。",["一天跑四十单","你是单王，奖品是明天可以跑五十单。"],["送一单，看会儿湖","客人投诉菜凉了，你说今天的晚霞是热的。"],["联合同行涨跑腿费","真涨了一文钱。你们庆祝了一整晚。"]],
+[1247,"两本奇书","这一年，秦九韶写了《数书九章》，宋慈写了《洗冤集录》。",["两本都啃下来","你会解方程，也会验尸，相亲时不知先说哪个。"],["都用来垫桌脚","一本偏厚，一本偏薄，桌子还是晃。"],["自己写一本《送餐集录》","没能传世，可惜了。"]],
+[1259,"钓鱼城","你流落到合州，城被围了几个月。守军决定往城外扔鲜鱼和面饼。",["负责烙饼","一百多张，张张都圆。对面看傻了。"],["负责把鱼吃掉一条","本来要扔三条的。没有人追究。"],["往饼里夹纸条骂人","纸条写着：再围十年也没用。蒙哥真的没能走下这座山。"]]]},
+{y:1300,era:"元",who:"河南的读书人",c:"#52489c",bad:4,say:"我们停考过几十年，你们居然嫌考试多？",mate:"倪瓒",pop:"1290年在册约5983万人",end:"你没当上官，却让很多人在台下哭过。",
+n:[[1315,"科举恢复了","停了几十年的科举终于重开。你十五岁，全家看着你。",["背熟四书","名额少得可怜，你爷爷说没事，他当年连落榜的机会都没有。"],["反正考不上，睡觉","你是全村唯一睡好了的考生。"],["问为什么分两榜","考官让你回去等通知，你等到了现在。"]],
+[1330,"改行写剧本","戏班缺个写词的。读书人写戏不体面，但管饭。",["一个月写十本","你让窦娥喊冤，让才子翻墙，唯独不让自己过审。"],["每本都写大团圆","台下笑得很开心，你也就不改了。"],["把县太爷写成反派","那天县太爷坐第一排，还鼓掌了，他没听懂。"]],
+[1351,"石人一只眼","朝廷征十几万人修黄河。河道里挖出一个独眼石人，工地安静了。",["继续挖，今天还没收工","监工夸你敬业，第二天监工跑了。"],["假装什么都没看见","你用筐把它盖上，可惜所有人都看见了。"],["头上绑块红布","你五十一岁，跑不快，但你负责喊口号。"]]]},
+{y:1400,era:"大明",who:"南京木匠的儿子",c:"#9b2226",bad:3,say:"公司总部搬北京，不去算自动离职",mate:"李贤",pop:"1393年在册约6055万人",end:"你盖过宫殿，守过城门，唯独没在里面住过。",
+n:[[1421,"迁都北京","永乐皇帝正式迁都。你去修宫殿，刚修好，三大殿就被雷劈了。",["申请返工","你说新榫头更结实。后来它又烧了好几回，不怪你。"],["蹲在墙角吃煎饼","你总结：地基不错，天气不行。"],["说早该装避雷的","别人问什么是避雷，你也说不清。"]],
+[1431,"郑和最后一次出海","船队在招木匠，包吃包住，见得到长颈鹿。",["报名上船","你修了三年船，回来没人信世上真有脖子那么长的麒麟。"],["晕船，不去","你在码头挥手，挥得比谁都真诚。"],["问能不能多带点货","你靠一箱瓷器，换回了半条街。"]],
+[1449,"土木堡","皇帝出门打仗，被人抓走了。于谦说，北京不能丢。你四十九岁。",["上德胜门修城门","于谦路过，拍了拍你修的门。门没破。"],["回家囤煤囤米","你囤的东西，后来送上了城墙。"],["当街喊谁敢再说南迁","旁边的人跟着你喊，声音传了三条街。"]]]},
+{y:1500,era:"嘉靖年间",who:"绍兴茶馆的伙计",c:"#33658a",bad:3,say:"老板二十多年不上班，公司居然还在",mate:"归有光、徐阶",pop:"1491年在册约5328万人",end:"你没有成圣，但你泡的茶，很多圣人喝过。",
+n:[[1524,"王阳明来讲学","老先生在绍兴开课，几百人挤着听。他说人人皆可成圣。",["对着竹子格了七天","你病了，和他当年一样。他说这说明你有天赋。"],["坐在后面添茶","他说你添茶时心很静。你其实在想晚饭。"],["问跑堂的也能成圣吗","他说能。你当场把抹布叠好了。"]],
+[1542,"青词热","嘉靖皇帝在西苑修道，会写祭神的青词就能升官。",["苦练青词","你写得仙气飘飘，可惜寄丢了。"],["跟着炼一炉丹","炼出来一团黑的，你拿去补了锅。"],["写一篇劝他上班","信到了县里就被拦下，县令抄了一份自己留着。"]],
+[1555,"倭寇上岸","海边的村子起了火。一位姓戚的年轻军官刚调来浙江。",["报名乡兵","你五十五岁，被分去烧饭。饭团中间有个洞，可以挂脖子上。"],["带大家躲进山里","你认得每一条上山采茶的路。"],["在茶馆设埋伏","门一开，十七壶滚水。此事没有载入史册，很遗憾。"]]]},
+{y:1600,era:"明末清初",who:"苏州书坊的刻工",c:"#264653",bad:5,say:"同学里出了李自成和张献忠，班级氛围你们自己想",mate:"李自成、张献忠、傅山",pop:"1602年在册约5631万人",end:"你刻过很多人的名字，没有人刻过你的。现在有了。",
+n:[[1626,"苏州不忍了","魏忠贤派人来抓周顺昌，几万苏州人上了街。",["连夜刻传单","你手快，天亮前刻了三版，错别字都来不及改。"],["关门，从窗缝里看","你看见平时最老实的邻居走在最前面。"],["冲在第一排","官府抓了五个人，你跑得快，是第六个。你每年去给他们扫墓。"]],
+[1637,"一本没人要的书","宋应星写了《天工开物》，说此书与功名进取毫不相关。",["精心刻好每张插图","卖得不好，但三百年后它进了课本。"],["照着书酿了一坛酒","这是你读过最实用的一本书。"],["封面加印考试必备","销量翻倍，退货也翻倍。"]],
+[1645,"剃发令","留头不留发，留发不留头。你四十五岁，照了很久的镜子。",["剃了，接着刻书","你把旧样子刻进了一幅插图里，很小，在角落。"],["去当和尚","全剃，谁也挑不出毛病。庙里一下子来了很多同行。"],["戴上帽子进山","你在山里住了很多年，帽子换了十几顶。"]]]},
+{y:1700,era:"康乾盛世",who:"湖北麻城的农家女",c:"#bc4b00",bad:2,say:"我们这届主打一个能生，人口上亿就是我们干的",mate:"吴敬梓",pop:"1741年在册约1.43亿人",end:"你在四川有了七十几个后代，他们都说自己是本地人。",
+n:[[1724,"人头税取消了","摊丁入亩，税不再按人头收。婆婆看你的眼神忽然热烈起来。",["生，家里人多力量大","你不知道自己参与了一场人口史上的大增长。"],["说身子不舒服","你不舒服了五年，种出了全村最好的菜。"],["让婆婆先生","婆婆愣了很久，把鸡蛋分了你一个。"]],
+[1729,"去不去四川","官府说四川地多人少，去了就给地。全村都在收拾锅。",["第一批出发","你走了三个月，插根竹竿，圈出一块地。"],["等别人探完路再去","你到的时候，老乡已经开了会馆，还给你留了饭。"],["要求地契写你的名字","丈夫说没这规矩。你说那你自己走。他写了。"]],
+[1750,"一种红色的果子","邻居端来一盘菜，说叫海椒。你咬了一口，耳朵里有声音。",["立刻研究十种做法","你是川菜无名的奠基人之一，冒汗的那种。"],["喝了三碗水，不吃了","你的孙子后来用它拌一切，包括你的汤。"],["种满整个院子","路过的人都打喷嚏，你家再没进过贼。"]]]},
+{y:1800,era:"晚清前夜",who:"南京织户的女儿",c:"#495057",bad:5,say:"小时候大人说现在是盛世，我信了",mate:"冯桂芬",pop:"1834年在册约4.01亿人",end:"盛世的尾巴扫过你，然后是一百年的风。",
+n:[[1823,"大水","长江下游发了大水，织机泡在水里。你二十三岁。",["搬着织机上阁楼","水退那天，你交出了全城唯一一匹干的缎子。"],["坐在屋顶等水退","你和隔壁屋顶的人聊了三天，后来成了一辈子的朋友。"],["划着木盆去讨工钱","东家没想到水这么大你还能来，只好给了。"]],
+[1842,"江面上有大船","英国军舰停在下关江面，有人在船上签了一份条约。",["试着织更细的布","你赢过了很多年，直到机器布的价钱低到不讲理。"],["去江边看了一眼","船比庙还高。你回家后很久没说话。"],["不许家里买洋布","你的床单用了四十年，补丁比布多。"]],
+[1853,"天京","太平军进了南京。男女分营，说女子也要做工，不许缠脚。",["进织营干活","你手艺最好，织过一件很重的袍子，不知道给谁的。"],["把脚布拆了","五十三岁，你第一次觉得地是平的。"],["半夜带姐妹出城","你拿织机的梭子当信物，走脱了十一个人。"]]]},
+{y:1900,era:"二十世纪",who:"北京的女学生",c:"#a4133c",bad:5,say:"我出生那年，八个国家的军队在我家门口",mate:"冰心、梁思成、沈从文",pop:"1953年普查约6.02亿人（含台湾及侨胞）",end:"你出生时天下大乱，你老了以后，孙女在视频里教你点赞。",
+n:[[1919,"上街","五四过后，女校的大门锁着，外面的口号声越来越近。你十九岁。",["熬夜写标语","你的字贴在东交民巷口，被雨淋过也还看得清。"],["先把课本抄完","第二年，大学开始招收女生，你的笔记派上了用场。"],["推开校门走出去","那是女学生们第一次这样走上街。你走在第三排。"]],
+[1938,"往西走","学校搬去昆明。你教书，带着两箱书和一个孩子。",["一路上课到昆明","教室是铁皮顶，下大雨听不见，你在黑板写：停课赏雨。"],["在滇池边种菜","你的番茄很有名，有位教授拿论文来换过。"],["警报响了接着讲","学生说老师先走。你说把这道题讲完。"]],
+[1952,"扫盲班","晚上，一屋子大人坐在小板凳上，你教他们写自己的名字。",["一个月教会两百人","有位大娘写完名字，看了很久，说原来我长这样。"],["边嗑瓜子边教","出勤率全区第一，瓜子功不可没。"],["先教婚姻自主四个字","有三位学员当月就用上了。"]]]},
+{y:2000,era:"二十一世纪",who:"正在看手机的你",c:"#6a1fc2",bad:3,say:"我们00后真是最惨的一届",mate:"你，和转发这条的朋友",pop:"2000年普查约12.95亿人（含港澳台）",end:"剧本还没写完，下一届00后正等着看。",
+n:[[2018,"填志愿","第一批00后高考了。七大姑八大姨都成了专家。",["选最热门的专业","四年后，它不热门了。"],["选离家近的","你每周回家吃饭，赢得很彻底。"],["选自己喜欢的","亲戚问这能干什么，你说，能喜欢。"]],
+[2022,"毕业即上难度","这一年高校毕业生首次超过一千万。你在出租屋里改简历。",["考研考公一起上","你的书桌上，申论和英语在打架。"],["先躺三个月","第三个月末，你妈来敲门了。"],["入职第一天准点下班","全办公室看着你走。第二天，有人跟着你走了。"]],
+[2026,"AI 说它可以替你","你二十六岁，AI会写周报，会画画，还会安慰你。",["学会指挥十个AI","你下班更晚了，因为要给它们开会。"],["让它上班，我休息","它写的周报被表扬了，你决定跟它平分奖状。"],["问它会不会羡慕人类","它想了两秒，说今天的云你看了吗。你抬起头。"]]]}
+];
+const G60=[
+{y:160,era:"汉末",who:"涿县卖席子的",c:"#7a3b1e",bad:5,say:"同村有个卖草鞋的，逢人就说自己是皇叔",mate:"刘备、荀彧",pop:"157年在册约5649万人",end:"你卖了一辈子席子，最后天下被分成了三张。",
+n:[[184,"黄巾来了","苍天已死的标语刷满了墙。刘备在招人，说包吃。你二十四岁。",["当场入伙","你排第四，可惜结拜只要三个人。"],["接着编席子","乱世里大家还是要躺的，你深谙此道。"],["问他皇叔的证明呢","他哭了。全村人都来劝你。"]],
+[190,"洛阳起火","董卓要迁都长安，一把火烧了洛阳，几百万人被赶着往西走。",["一路走一路卖席","歇脚的人太多，你卖断了货。"],["半路躲进山里","山里已经有很多人，还推选了里长。"],["折回去救几卷书","你抱出来三卷，后来才知道是同一本。"]],
+[208,"赤壁","江上全是船。曹军把船都拿铁索连在了一起。你四十八岁。",["连夜赶制火船草料","你的干草，可能是历史上最贵的一批。"],["在岸边等东风","你等了一天，说明天有风。没人信你。"],["游过去劝他们解开","†水太冷了。他们也确实该解开。"]]]},
+{y:660,era:"武周",who:"洛阳宫里的女官",c:"#a4133c",bad:3,say:"我们这届老板是女的，唯一一届，懂的都懂",mate:"上官婉儿",pop:"705年在册约3714万人",end:"你见过一个女人坐在最高处，所以后来谁说不行，你都不信。",
+n:[[686,"告密信箱","太后在宫门外设了铜匦，四个口，谁都能投信。",["认真写建议","你的建议被采纳了：信箱旁边要多点两盏灯。"],["绕着它走","你每天多走半里路，身体越来越好。"],["投了一张白纸","官员研究了一个月，认为此信用意极深。"]],
+[690,"她登基了","武则天改国号为周，六十七岁创业。你三十岁。",["通宵誊写诏书","你写到皇帝两个字时，手停了一下，然后写得特别大。"],["请假去看登基","人山人海，你旁边的小姑娘问，我以后也可以吗。"],["申请给女官涨俸禄","批了。批语只有一个字：该。"]],
+[705,"神龙政变","一群老臣冲进宫里，请她退位。你四十五岁，听见外面在跑。",["守着文书不走","你护下来的那几箱纸，后来成了史料。"],["退休，回家种牡丹","洛阳的牡丹开得很好，和当年一样不听话。"],["给她立的碑题字","碑上最后一个字也没有。你觉得这样最好。"]]]},
+{y:960,era:"宋初",who:"汴京赶驴车的",c:"#2a6f97",bad:2,say:"我拉过一位贵客，从高梁河一路狂奔，没给钱",mate:"寇准、林逋",pop:"宋初在册约97万户",end:"你的驴车没进史书，但所有人都在讲那个笑话。",
+n:[[979,"高梁河","宋太宗亲征幽州，打输了，腿上中了箭，急需一辆车。你正好路过。",["全力加速","你的驴跑出了一生中最好的成绩。"],["说已经收车了","他看着你，你看着他，你又开始接单了。"],["先问付现还是赊账","他说记账。这笔账到现在也没结。"]],
+[1004,"澶渊","辽军南下，有人劝皇帝迁都。同届同学寇准说，谁劝就先砍谁。",["拉着粮车上前线","皇帝过河那天，你在后面喊得最大声。"],["听天由命","结果签了和约，一百多年没怎么打仗。你躺对了。"],["拦住想逃的官员车队","你说前面修路。前面没有修路。"]],
+[1008,"天上掉下一封信","皇帝说收到了天书，要去泰山封禅。全国跟着发现祥瑞。",["包车队送香客","你一个月跑了四趟泰山，驴都瘦了。"],["在家晒太阳","你家太阳每天都升起，你觉得这就是祥瑞。"],["给驴画上条纹","你上报说发现神兽，领了赏。下雨之前赶紧走。"]]]},
+{y:1060,era:"北宋",who:"长安城里的石匠",c:"#495057",bad:3,say:"甲方每次换届，就让我把上一届刻的字磨掉",mate:"宗泽",pop:"1063年在册约2642万口",end:"石头记得很多名字，你只记得不该刻的那些。",
+n:[[1079,"苏轼被抓了","有人从他的诗里读出了别的意思。而你刚刻完他的诗碑。",["连夜把碑藏起来","你埋在了菜地里，那年的白菜格外有文化。"],["装作不识字","你说你只负责抠石头，不负责看。"],["再刻一块","订单居然更多了，越不让看，越有人买拓片。"]],
+[1086,"新法全废","司马光上台，新法一条条废掉。县衙让你磨掉去年刻的告示。",["一天磨完八块","你建议以后只用粉笔写，没人知道什么是粉笔。"],["慢慢磨，说不定又改","你是对的。几年后又改回来了。"],["两面都刻上","正面新法，背面旧法，换届时转一下。"]],
+[1104,"元祐党人碑","蔡京列了三百多人的黑名单，苏轼在上面，司马光也在，要刻碑。",["含泪刻完","你刻得特别浅。风再大一点，就没了。"],["说手伤了","满城石匠忽然都伤了手。"],["求不刻自己的名字","你说怕得罪后人。史书真的记下了这样一位石匠。"]]]},
+{y:1360,era:"明初",who:"江西的落榜考生",c:"#9b2226",bad:4,say:"我同届朱棣，四十岁才找到真正想做的事",mate:"朱棣、解缙（1369年）",pop:"1393年在册约6055万人",end:"你被登记了三次，每次年龄都不一样。",
+n:[[1381,"人口普查来了","朝廷编黄册，姓名、年龄、田产，一家一家写。你二十一岁。",["帮里长抄册子","你抄了四百户，发现全村只有你把年龄写对了。"],["少报两口人","猪不算人，可你连弟弟都没算。"],["问查这么细干嘛","里长说，六百年后有人要用这个写论文。"]],
+[1397,"南北榜","会试放榜，五十一个进士全是南方人，北方考生炸了。",["赶紧复习","朱元璋重考，这次录的全是北方人。你是南方的。"],["回家，不考了","你躲过了本届史上最危险的考试。"],["联名要求分卷","后来真的分了南北卷。你没中，但制度中了。"]],
+[1402,"南京换主人","燕王打进了南京，建文帝不知去向。你四十二岁，在城里教书。",["照常上课","你讲到靖难两个字，改口说今天讲算术。"],["连夜回江西","路上遇到一个和尚，气质很好。你没敢多问。"],["说自己见过建文帝","†你只是想吹个牛。听的人很认真。"]]]},
+{y:1560,era:"万历年间",who:"南京书铺的老板娘",c:"#33658a",bad:2,say:"我们老板三十年不开会，我居然有点羡慕他的员工",mate:"徐光启、袁宏道",pop:"1578年在册约6069万人",end:"你卖过药书、情书和洋书，最畅销的始终是日历。",
+n:[[1581,"一条鞭法","张居正把各种税合成一笔，全部用银子交。你二十一岁。",["连夜学会称银子","你一掂就知道差几钱，全街都来找你。"],["把税单夹进书里忘了","第二年翻书看到，吓得把书卖了。"],["问碎银损耗谁出","大家一齐看向你。果然是你们出。"]],
+[1596,"一部没人敢印的大书","李时珍已经去世了，他的《本草纲目》终于在南京印出来。",["照着抄方子卖药","你只卖最安全的那一味：多喝热水。"],["随手翻到一页就信","那页写的是用途很奇怪的东西，你合上了书。"],["挑错，写满批注","你发现第三十六卷有只虫画反了，得意了一年。"]],
+[1601,"利玛窦进北京","洋教士献上自鸣钟，到点会响。同届同学徐光启对他很感兴趣。",["跟着学几何","你弄懂了两条平行线，开始操心它们为什么不见面。"],["买个小钟放床头","第二天你把它放到了院子里。"],["问地球是圆的那下面的人呢","他说下面的人也在问同样的问题。"]]]},
+{y:1860,era:"清末",who:"唐山煤矿的账房",c:"#3d405b",bad:5,say:"第一次坐火车，是马拉的",mate:"詹天佑、齐白石、谭嗣同",pop:"1851年在册约4.32亿人",end:"你等来了火车、共和和公历，唯独没等到安静的十年。",
+n:[[1882,"马拉火车","铁路修好了，有人说火车头会震动皇陵，于是改用骡马来拉。",["给马排班","你是中国第一代列车调度员，调的是马。"],["坐上去晒太阳","速度适中，风景很好，就是有味道。"],["偷偷把火车头开出来","跑得飞快。领导说下不为例，第二天又让你开了。"]],
+[1898,"一百零三天","皇帝要变法，诏书一天好几道。你刚把第一道读完。",["连夜学新学","你学会了化学。变法已经结束了。"],["等等看","你对形势的判断，一向是等等看。"],["去菜市口送同学谭嗣同","那天很多人在看，你是少数摘下帽子的。"]],
+[1912,"辫子","民国了。街口站着拿剪刀的人，你五十二岁。",["排第一个剪","头一轻，你老觉得后面少了个人。"],["盘起来藏帽子里","你那顶帽子戴了三年，夏天也不摘。"],["剪完，要求放脚","你回家把老伴的裹脚布也扔了。她踩了踩地，笑了。"]]]},
+{y:1960,era:"新中国",who:"家族群里最早起的人",c:"#b3261e",bad:4,say:"早上好。你们年轻人吃的苦，我当年都当饭吃",mate:"你的爸妈，和他们的老同学",pop:"1964年普查约7.23亿人（含港澳台及侨胞）",end:"你嘴上说随便，心里一直在等孩子的电话。",
+n:[[1978,"高考恢复第二年","你十八岁，一边干活一边背公式，煤油灯熏黑了鼻孔。",["再熬一个通宵","你考上了。通知书先被全村传阅了一遍。"],["听天由命","你进了厂，食堂的包子比什么都实在。"],["把课本背给工友听","三年后，你们车间考走了四个。"]],
+[1992,"下海","办公室里忽然空了好几张桌子。你三十二岁，也动了心。",["白天上班晚上摆摊","你卖过袜子、磁带和电子表，至今会讲价。"],["守着铁饭碗","同事开上了桑塔纳，你把自行车擦得很亮。"],["停薪留职去南方","你带回一台录像机，全楼的人都来你家看电影。"]],
+[2020,"退休","你六十岁，办完手续，孩子问能不能来帮忙带娃。",["拎着行李就去","你在小区里三天建群，五天成了群主。"],["说要先去旅游","你在每个景点张开双臂，丝巾从不重样。"],["谈好条件再去","每周休两天，包往返车票。全小区老人都来请教。"]]]}
+];
+const G70=[
+{y:170,era:"汉末",who:"许昌城外的屯田户",c:"#5f0f40",bad:5,say:"中年危机？我们那时候活到中年就是奇迹",mate:"郭嘉、周瑜、司马懿",pop:"157年在册约5649万人",end:"英雄你见过不少，都没有你种的麦子长得久。",
+n:[[196,"曹操招人种田","没地的人可以来屯田，租官府的牛，收成对半还要多交。",["申请双倍田","你种得太好，被树为典型，活更多了。"],["种够吃的就行","你在田埂上睡着了，曹操路过，没叫醒你。"],["问牛能不能不算钱","管事的说牛比你贵。你看了看牛，没法反驳。"]],
+[200,"官渡","两军对着耗了几个月，粮快没了。有人说袁绍的粮在乌巢。",["连夜运粮","你一趟没歇，曹操说再撑十五天。你撑了。"],["抱着粮袋睡","全军最香的觉，被你睡了。"],["跟着去放火","你点了第三把。第一把是别人点的，你一直强调是你。"]],
+[217,"大疫","瘟疫来了，一家一家地关门。建安七子，这年走了四五个。",["挨家送水","你记得每一户门口的碗，是什么颜色。"],["闭门不出","你发明了很多一个人的游戏。"],["劝邻居别信符水","你烧了一大锅开水，说这个管用。多少有点用。"]]]},
+{y:770,era:"中唐",who:"长安城的房东",c:"#4a4e69",bad:2,say:"白居易租过我的房，逢人就说长安房价贵",mate:"白居易、刘禹锡、柳宗元",pop:"820年在册约1576万人",end:"你送走了一批又一批租客，他们的诗都没付房租。",
+n:[[800,"雁塔题名","同届同学白居易二十多岁中了进士，说自己是同榜里最年轻的。你三十。",["报班冲刺","三十老明经，五十少进士。你算过，你还很年轻。"],["在曲江边吃樱桃","进士宴剩了很多樱桃，你觉得这才是重点。"],["在塔上也写自己的名字","管塔的让你擦掉。一千年后，它还在墙缝里。"]],
+[805,"永贞革新","刘禹锡和柳宗元要大改朝政，一共干了一百多天。",["加班拟方案","方案写到第三稿，人已经全被贬了。"],["劝他们慢一点","他们说来不及了。是真的来不及了。"],["当街替他们说话","你也被贬了，不过只贬了两条街。"]],
+[815,"宰相当街遇刺","天没亮，宰相武元衡在上朝路上被杀。白居易上书要求抓凶手，反被贬去江州。",["替他收拾行李","他带走了书，留下了欠条。"],["早朝的路绕着走","你改成下午出门，从此睡得很好。"],["把他写的信贴门口","大家围着读，有人读到一半哭了。"]]]},
+{y:1370,era:"洪武永乐",who:"山西洪洞县的农户",c:"#606c38",bad:3,say:"问我祖先在何处？就是我，我被搬迁了",mate:"郑和",pop:"1393年在册约6055万人",end:"几百年后，很多人回来找一棵树，其实是在找你。",
+n:[[1392,"大槐树下","官府在槐树下登记，要把人迁去河南山东。你二十二岁。",["带头报名","分到一片荒地，你给村子取了老家的名字。"],["抱着树不走","树没事，你走了。你回头看了很多次。"],["要求兄弟别拆散","官府按户拆分。你们砸了一口锅，一人一片当信物。"]],
+[1408,"《永乐大典》","朝廷招了两千多人抄书，三亿多字。你三十八岁，因为识字被拉去。",["一天抄三千字","不许涂改，抄错要赔。你的手比脑子先学会了。"],["抄慢点，读仔细点","你是极少数真读过几页大典的人。"],["在边角画只小猫","后来正本失踪了，也没人能证明你画过。"]],
+[1420,"紫禁城完工","百万工匠盖了一座宫殿。你五十岁，是最后几个下工的。",["再检查一遍地砖","你敲了敲，声音很好听。然后你就再也没能进去。"],["坐在太和殿台阶上吃饭","那时它还叫奉天殿，你吃的是咸菜。"],["在砖底刻上名字","按规定本来就要刻，出了事好找你。"]]]},
+{y:1470,era:"弘治正德",who:"苏州裱画铺的学徒",c:"#b3261e",bad:2,say:"唐伯虎没有点秋香，他那时在愁房租",mate:"唐伯虎、文徵明、王阳明（1472年）",pop:"1491年在册约5328万人",end:"你裱过的画进了博物馆，标签上写着：装裱者不详。",
+n:[[1499,"科场案","同届第一名唐伯虎进京赶考，被卷进舞弊案，一夜之间前程没了。",["帮他四处申诉","没用。他回来后说，不如画画吧。"],["陪他喝酒","他在桃花坞种了树，你负责浇水。"],["替他涨画价","你说这叫落魄才子溢价。他骂你，然后收了钱。"]],
+[1507,"皇帝搬进豹房","正德皇帝不住宫里了，还想给自己改名当将军。你三十七岁。",["裱一幅豹子献上","豹子画得像猫，皇帝很喜欢。"],["当个笑话听","你听完接着刷浆糊，浆糊比朝政稳定。"],["开发豹房同款扇面","卖爆之后，你赶紧改口说是花猫。"]],
+[1519,"宁王造反","宁王早年还招聘过唐伯虎。结果王阳明四十来天就把他抓了。",["赶画平叛全图","你画完那天，皇帝正说要放了宁王自己再抓一次。"],["庆幸没跳槽","唐伯虎当年是装疯才离职的，你佩服他的离职方式。"],["问王阳明怎么赢的","他说此心不动。你说你心也不动，为什么没赢过。"]]]},
+{y:1570,era:"晚明",who:"苏州机房的织工",c:"#1f4e5f",bad:4,say:"我们搞过一次工人运动，还很守秩序",mate:"冯梦龙",pop:"1578年在册约6069万人",end:"冯梦龙把市井写进了书里，第三卷那个路人，是你。",
+n:[[1598,"《牡丹亭》","汤显祖写了一出戏，姑娘为梦里人死了又活。满城都在哭。",["抄下全本来背","你一边织布一边唱，织错了三尺。"],["看到一半睡着了","你也做了个梦，梦里在上班。"],["写信要求改结局","你希望她醒来后先去赚钱。"]],
+[1601,"税使来了","太监孙隆的人见机就收税，织机一台台停下。两千多织工上了街。",["负责维持秩序","你们不偷不抢，烧了税棍的家，还帮邻居灭火。"],["在家听动静","声音从街头走到街尾，很齐。"],["跟着葛成走在前面","他一个人去官府担了罪。你们每年凑钱给他送酒。"]],
+[1624,"有人来收故事","同届同学冯梦龙在编《喻世明言》，坐在茶馆请人讲奇闻。",["一口气讲二十个","他用了一个，把你改成了卖油的。"],["讲自己的一天","他听完说太平淡。后来想了想，记下来了。"],["要求署名","他说天下奇闻归天下。你说那茶钱你付。"]]]},
+{y:1770,era:"乾嘉之际",who:"广州十三行的伙计",c:"#006d77",bad:3,say:"最早的外贸人在此，客户全是时差",mate:"郑一嫂",pop:"1790年在册约3.01亿人",end:"你看着海上的船越来越多，总觉得后面还跟着什么。",
+n:[[1793,"英国人来祝寿","马戛尔尼带着一船礼物去见乾隆，卡在了要不要下跪上。",["连夜学英文","你的教材写着：茶，念替。你走遍江湖全靠它。"],["看他们吵下跪","你说膝盖这种事，还是躺着最公平。"],["偷试一下他们的望远镜","你看见了对岸的人，也在看你。"]],
+[1799,"和珅倒了","乾隆刚走，嘉庆就抄了和珅的家，抄出来的银子数不清。",["帮忙记账","你记了三个月，对数字永久失去了感觉。"],["听完去吃碗云吞","你碗里有六只虾，你觉得很富有。"],["说那以后不收礼了吧","全场安静，然后大家笑了很久。"]],
+[1810,"郑一嫂上岸","同届同学郑一嫂管着几万海盗，官府打不过，请她谈判。",["当翻译和见证人","她谈下了人、船和钱。你学到了一生的谈判课。"],["躲远点看热闹","她从你身边走过，你下意识站直了。"],["请教她怎么管团队","她说，规矩写清楚，钱分清楚。"]]]},
+{y:1870,era:"清末民初",who:"长沙的教书先生",c:"#52489c",bad:4,say:"备考三十五年，考试取消了。谁懂",mate:"梁启超、秋瑾、王国维",pop:"清末民初约4亿人",end:"你教过四书，也教过ABC，学生都说你没怎么变。",
+n:[[1895,"公车上书","甲午输了，在京考生联名上书。同届同学梁启超到处找人签字。",["签名，还帮着抄","你抄了三份，越抄越气，字都变粗了。"],["先考完试再说","你没考上，梁启超也没考上。"],["问能不能直接改","他眼睛亮了，拉着你说了一整夜。"]],
+[1905,"科举没了","一纸诏书，一千三百年的考试停了。你三十五岁，刚买了新笔。",["改考师范","你和自己的学生坐在一间教室里，他喊你同学。"],["大哭一场然后睡觉","醒来你发现，不用早起背书了，好像也行。"],["把八股文集卖掉换地球仪","你转了半天，找到了自己在哪里。"]],
+[1918,"白话文来了","报上有人用大白话写文章。你四十八岁，学生说您的之乎者也过时了。",["连夜练白话","你写道：今天天气很好。你看了半天，觉得真的很好。"],["两种都教","之乎者也归上午，的了吗呢归下午。"],["让学生改你的文章","他们改得满纸通红，你给他们打了满分。"]]]},
+{y:1970,era:"改革年代",who:"不爱发言但都在看的人",c:"#0b6b57",bad:3,say:"我上有老下有小，没空惨，你们聊",mate:"你的班主任，和你的老板",pop:"1964年普查约7.23亿人（含港澳台及侨胞）",end:"你是所有人的靠山，偶尔也想找个地方靠一会儿。",
+n:[[1992,"认购证","深圳发新股抽签表，上百万人排队。你二十二岁，揣着全家的身份证。",["排两天两夜","你抱着陌生人的腰睡着了，醒来队伍没动。"],["去海边走走","你没发财，但认识了现在这位枕边人。"],["倒卖小板凳","全场唯一稳赚不赔的人。"]],
+[1998,"福利分房停了","单位不分房了，有人下岗，有人贷款。你二十八岁。",["贷款买下一套","你妈骂你欠一屁股债，二十年后改口说有远见。"],["再等等看","你等了二十多年，至今仍在关注房价。"],["辞职去开网吧","你见证了一代人的青春，和他们爸妈的皮带。"]],
+[2016,"全面二孩","你四十六岁，政策终于放开了。老伴看了你一眼。",["去医院咨询","医生给你倒了杯水，说先坐。"],["养一条狗","它叫二宝。户口本上没有，朋友圈里天天有。"],["催孩子生","孩子才上大学，把你屏蔽了三个月。"]]]}
+];
+const G80=[
+{y:180,era:"三国",who:"隆中种地的邻居",c:"#2f5233",bad:4,say:"同届有个人在家躺到27岁，三个老板上门请他",mate:"诸葛亮、孙权",pop:"三国在册合计只有约767万人",end:"诸葛亮说要兴复汉室，你说要记得还锄头。",
+n:[[207,"有人找诸葛亮","三个男人第三次来了，隔壁还在睡午觉。你二十七岁。",["主动递上自己的简历","刘备很客气，说有合适的岗位联系你。"],["陪他一起睡","你们俩一起醒了。只有他被请走。"],["告诉他们从后门进","张飞说早该这样，差点把后门也拆了。"]],
+[208,"草船借箭","你被叫去扎草人，扎了好多。没人告诉你用来做什么。",["扎到天亮","后来听说箭其实是另一个人借的，你决定不深究。"],["扎一半，偷偷睡","有二十个草人坐姿很慵懒，也中了很多箭。"],["给草人画上笑脸","曹军射得更起劲了。"]],
+[228,"街亭","马谡说要把营扎在山上。你四十八岁，种了一辈子地。",["连夜挑水上山","你挑了十二趟。山下的水源已经丢了。"],["不说话","事后所有人都说早就看出来了，包括你。"],["当面说山上没水","马谡说你不懂兵法。你确实不懂，你懂渴。"]]]},
+{y:580,era:"隋唐",who:"齐州的农家子",c:"#8c1c13",bad:3,say:"我们发明了考试。对不起大家",mate:"魏征、杜如晦",pop:"609年在册约4602万人",end:"你是第一批考生，也是第一批说考试不合理的人。",
+n:[[606,"进士科","隋炀帝时有了进士科，不看出身，看文章。你二十六岁。",["成为第一代小镇做题家","没有真题，你就是真题。"],["看看就好","你说这东西长久不了。它办了一千三百年。"],["要求公布标准答案","考官想了想，说答案就是朕高兴。"]],
+[611,"无向辽东浪死歌","征高句丽，山东到处在抓人运粮。有人编了首歌，叫大家别去送死。",["推着粮车上路","路费就是车上的粮，推到地方刚好吃完。"],["躲进长白山","山里人挺多，还有人在排练合唱。"],["把歌传到隔壁县","你五音不全，但效果很好。"]],
+[626,"玄武门","六月初四，长安城里有人打架，打完就换了太子。你四十六岁。",["照常去衙门上班","桌上文件一夜之间换了抬头，你接着盖章。"],["关门过自己的节","第二天老邻居魏征换了新老板，你请他吃饭压惊。"],["学魏征去提意见","新皇帝气得要砍人，回去换了身衣服，又说你好。"]]]},
+{y:1080,era:"北宋",who:"济南来的金石贩子",c:"#6a040f",bad:5,say:"前半生逛街，后半生逃难，中间没有过渡",mate:"李清照、宋徽宗、张择端",pop:"1083年在册约2497万口",end:"你丢了一路的东西，最后只剩下记得。",
+n:[[1101,"相国寺淘宝","新婚的同届同学李清照常和丈夫来你摊上，当了衣服买碑帖。",["帮她找齐全套","她高兴得请你吃果子，果子也是赊的。"],["一起蹲着看半天","那天的太阳很好，谁也没赶时间。"],["给她打个欠条","她写了首词抵债。你不该拿去包了花生。"]],
+[1120,"梁山那伙人","山东有个叫宋江的，带着三十六个人，官军拿他没办法。",["给他们送酒","后来书里写成了一百零八个，你数来数去也不够。"],["绕道走","你在黑店门口犹豫了一下，选择饿着。"],["想入伙问有没有五险","宋江说有义气。你说再考虑考虑。"]],
+[1129,"往南","李清照带着十几车文物一路逃，你跟着，车越来越少。",["替她护着最后一箱","路上你读到她写的金石目录，才知道每件都有来历。"],["走到哪算哪","你在一个小镇停下来，那里没人听说过汴京。"],["对着江水骂皇帝跑得快","她也写了首诗，写得比你文雅，意思一样。"]]]},
+{y:1480,era:"正德嘉靖",who:"扬州的绣娘",c:"#bc4b00",bad:3,say:"有一年皇帝要来选妃，全城一天之内都结婚了",mate:"严嵩、夏言",pop:"1491年在册约5328万人",end:"你的婚姻是全城最仓促的，却是最经用的。",
+n:[[1508,"同学辞官养病","严嵩刚当官不久就回乡读书，大家都夸他淡泊。",["绣一幅隐士图送他","四十年后他抄家，单子上没有你这幅。"],["也想退休","你算了算存款，决定明天再想。"],["说他装的","全场说你刻薄。三十年后，他们来找你道歉。"]],
+[1519,"拉郎配","正德皇帝南巡到扬州，传说要选民女。有女儿的人家满街抢女婿。",["当天绣出十件嫁衣","针脚歪了也没人退货，新郎都是现抓的。"],["随便指了一个","他正蹲在路边吃面。你们过了三十多年。"],["女扮男装上街","你刚出门，就被三户人家同时拖走了。"]],
+[1542,"严嵩入阁","当年养病的同学，六十多岁当上了阁老，靠的是青词写得好。",["送礼，求个照应","你的礼太轻，门房退回来了，还挺客气。"],["就当不认识","这份明智让你平安地过完了晚年。"],["把他年轻时的诗印出来","诗写得真好。你越读越难过。"]]]},
+{y:1580,era:"晚明",who:"江阴徐家的仆人",c:"#33658a",bad:3,say:"我家少爷辞掉了不存在的工作，去旅行了三十年",mate:"徐霞客、宋应星、凌濛初",pop:"1602年在册约5631万人",end:"他的名字留在了书里，你的脚印留在了同一条路上。",
+n:[[1607,"他说要出门","徐霞客二十出头，母亲给他做了顶远游冠，让他别守着家。",["收拾三个月的行李","他只带走了一把伞。你把剩下的背上了。"],["假装没听见","第二天天没亮，他站在你床前。"],["问差旅费怎么算","他说看山不要钱。你说鞋要。"]],
+[1628,"同学出书了","凌濛初科举不顺，写了本《拍案惊奇》，卖疯了。",["一路走一路讲给人听","靠说书，你们换到了四顿饭和一张船票。"],["躲在山洞里看完","洞是徐霞客找的，书是你带的，配合完美。"],["投诉书里没有仆人主角","他回信说，续集考虑一下。"]],
+[1640,"回家","他的脚走坏了，被人抬着从云南回到江阴。你六十岁。",["整理他的日记","你按日期排好。这些纸后来被叫做奇书。"],["坐在床边讲路上的事","你们把同一座山，又走了一遍。"],["问他值不值","他说从前只有三个人走过这么远，都是奉命。我不是。"]]]},
+{y:1680,era:"康雍年间",who:"北京茶馆说书的",c:"#264653",bad:4,say:"九个兄弟抢一个岗位，我靠讲这个吃了一辈子饭",mate:"胤禩、胤祥、郎世宁",pop:"1741年在册约1.43亿人",end:"你讲了一辈子别人家的家事，自己家倒一直很太平。",
+n:[[1708,"太子被废了","康熙哭着废了太子，几个月后又立了回来，再过几年又废。",["每天更新剧情","你每天卡在关键处，茶馆的瓜子卖断了货。"],["讲西游记避风头","你说有只猴子家里兄弟也多，大家都懂了。"],["开盘押谁能赢","押四阿哥的只有一个人，第二天他不见了。"]],
+[1722,"四阿哥赢了","老皇帝走了，满城都在传诏书被改过。你四十二岁。",["考证了一晚上","诏书有满文，改不了。可这个版本没人爱听。"],["当晚闭店","老板说你懂事，少讲一天，多活十年。"],["把改诏书讲了出来","†那晚座无虚席。第一排坐的都不是来喝茶的。"]],
+[1730,"皇帝亲自辟谣","雍正出了本《大义觉迷录》，逐条反驳谣言，还要求全国宣讲。",["照本宣讲","很多人本来没听过谣言，现在都听全了。"],["念得特别催眠","听众睡倒一片，你圆满完成任务。"],["问听众还有什么疑问","一下子举起来三十几只手，你赶紧散场。"]]]},
+{y:1780,era:"嘉道年间",who:"平遥颜料铺的学徒",c:"#a14a00",bad:3,say:"你们卷金融？这行是我们铺子里长出来的",mate:"林则徐、道光皇帝",pop:"1812年在册约3.6亿人",end:"你经手过几百万两银子，没有一两是你的。",
+n:[[1804,"学徒三年","先倒夜壶，再扫地，最后才摸算盘。你二十四岁才熬出师。",["夜里偷学打算盘","你练到左右手能同时算，掌柜以为闹鬼。"],["倒夜壶倒出境界","你说万事都有个先后。掌柜觉得你能成大事。"],["提议取消倒夜壶","掌柜让你先倒完再提。"]],
+[1823,"票号开张","运银子怕劫匪，掌柜说不如写张票。于是有了日升昌。",["编一套防伪密押","一句诗对应十二个月，你背了一辈子，梦里都在说。"],["再也不用押镖了","你把护身的刀拿去切了西瓜。"],["问要是大家同时来取呢","掌柜沉默了很久，说你这个问题很好，别再问了。"]],
+[1839,"虎门","同届同学林则徐在海边销烟，几万人去看，银子正往外流。",["算清一年流出多少","你算完把算盘放下了，一晚上没睡。"],["关铺子一天","那天你什么也没做，只是坐着。"],["把抽大烟的客户请出去","丢了三笔大生意，你睡得很香。"]]]},
+{y:1880,era:"清末民国",who:"绍兴来的留学生",c:"#3d405b",bad:4,say:"同届鲁迅，当年弃医从文，你们都背过他",mate:"鲁迅、李叔同",pop:"清末民初约4亿人",end:"你没有成为谁的课文，但你认得课文里的每一个人。",
+n:[[1904,"东京","你在日本留学，头顶盘着辫子，帽子高高耸起，像座富士山。",["埋头学医","解剖课你拿了甲。身边那位绍兴同乡总在走神。"],["去上野看樱花","确实很烂漫，你后来在课文里读到了自己。"],["一剪刀剪了","你寄了张照片回家，你妈第一眼没认出来。"]],
+[1912,"改用公历","民国宣布改历，今天忽然变成了元旦。你三十二岁。",["重排所有日程","你过了两个年，还了两次债。"],["两个年都过","新历放假，旧历吃肉，你是最大赢家。"],["问我的生日怎么算","从此你一年过两次，礼物只收到一次。"]],
+[1918,"《狂人日记》","杂志上登了一篇怪小说，署名鲁迅。你越看越觉得文风眼熟。",["逐句批注到天亮","你在空白处写：好像是周家老大。"],["借给同事就忘了","杂志传了一圈回来，已经翻烂了。"],["写信去问是不是他","回信只有一句：你猜。"]]]},
+{y:1980,era:"扩招年代",who:"正在辅导作业的你",c:"#b34700",bad:4,say:"读书赶上收费，工作不包分配，买房赶上高点。还有谁",mate:"你，和家长群里的每一位",pop:"1982年普查约10.32亿人（含港澳台）",end:"独生子女、房奴、鸡娃，头衔很多。今晚先给自己放个假。",
+n:[[1999,"扩招第一年","大学忽然多招了几十万人。你十九岁，网吧里都在注册QQ。",["泡图书馆考证","四级、计算机、驾照，你集齐了一整套。"],["申请一个五位数QQ","你忘了密码。这是你这辈子最大的一笔损失。"],["给食堂写公开信","贴在墙上第二天，红烧肉多了一块。"]],
+[2008,"奥运那年","你二十八岁，一边看开幕式，一边算首付。",["咬牙上车","月供占了一半工资，你在阳台上种了一盆葱。"],["再等房价跌","你等来了奥运圣火，没等来降价。"],["裸婚","你们用一辆自行车接亲，链子还掉了两次。"]],
+[2021,"双减","培训班一夜之间关了。你四十一岁，和孩子对视了一眼。",["自己上阵辅导","三天后，你的血压和孩子的分数反着走。"],["带孩子去公园","你发现他会爬树，他发现你也会。"],["在家长群说今天不打卡","沉默了三分钟，冒出来四十几个加一。"]]]}
+];
+const G90=[
+{y:190,era:"建安",who:"邺城的年轻文人",c:"#5b2c6f",bad:5,say:"同届有个人七步写完一首诗，我七天写不完一个开头",mate:"曹植、邓艾",pop:"三国在册合计只有约767万人",end:"风骨这个词，后来专门用来形容你们这几年。",
+n:[[210,"铜雀台","曹操盖了座高台，让儿子们当场作赋。你二十岁，坐在末席。",["提前背好一篇","题目变了。你把铜雀两个字硬塞了进去。"],["专心吃席","曹植写完了，你也吃完了，各有所成。"],["问能不能写不押韵的","曹操笑了，赏你一杯酒，没说能不能。"]],
+[217,"朋友们都走了","一场大疫，常一起喝酒写诗的人，少了大半。",["把他们的文章收成集子","曹丕也在做同样的事，你把你那份给了他。"],["一个人去老地方坐着","你摆了六只杯子。"],["在葬礼上学驴叫","王粲生前爱听，曹丕带头，大家都叫了。没有人觉得好笑。"]],
+[223,"洛水边","曹植路过洛水，说看见了一位女神，写了很长一篇赋。",["通宵背下全文","你背到翩若惊鸿，就去不了下一句了。"],["坐在河边也等一等","你等到一只鸭子，姿态也很好。"],["问他写的到底是谁","他没回答，看了很久的水。"]]]},
+{y:790,era:"中晚唐",who:"长安的应届考生",c:"#4a4e69",bad:4,say:"同学因为他爸的名字不能考试，你们评评理",mate:"李贺",pop:"820年在册约1576万人",end:"你考了一辈子，最后刻在石头上的是标准答案。",
+n:[[810,"李贺不能考进士","他父亲名叫晋肃，晋和进同音，有人说他得避讳。你二十岁。",["替他查遍礼法","韩愈写文章帮他吵：父亲叫仁，儿子就不能做人吗。"],["陪他骑驴散心","他一路写句子丢进布袋，你一路捡掉出来的。"],["建议他爸改名","他爸已经去世了。你站在原地很久没说话。"]],
+[821,"科场舞弊","放榜后有人举报，考中的多是高官子弟。皇帝下令重考。",["认真再考一遍","重考后刷掉了一大批人，空出的名额没有轮到你。"],["在榜下卖胡饼","落榜的买一个，上榜的买两个，你谁也不得罪。"],["举着落榜卷子站宫门口","路过的人都说写得不错，包括考官。"]],
+[837,"石头课本","国子监把十几部经书刻在石碑上，六十多万字，全国统一答案。",["抄完全部石碑","你抄到最后一块，发现第一块已经背忘了。"],["靠着石碑睡午觉","夏天很凉，醒来脸上印着论语。"],["找出错别字","真找到了。石匠说你来晚了，刻完了。"]]]},
+{y:990,era:"北宋",who:"应天书院的伙夫",c:"#2a6f97",bad:1,say:"范仲淹天天喝我熬的粥，还切成四块，我压力很大",mate:"晏殊、张先、包拯",pop:"1006年在册约1628万口",end:"先天下之忧而忧的那个人，胃是你养好的。",
+n:[[1005,"神童来了","十四岁的晏殊进考场，说这题我做过，请换一题。你十五岁。",["回家把题全做一遍","你决定以后也这么说，可惜再没遇到做过的题。"],["感叹一下就去玩","有的人生来是宰相，有的人生来会放风筝。"],["说自己也做过","考官换了一题更难的。"]],
+[1015,"他考上了","那位粥切四块的学生中了进士，叫范仲淹。你二十五岁。",["推出状元粥","每碗切四块，贵两文，卖得飞快。"],["继续熬粥","火候不能急，这话你对每个学生都说。"],["要求他还饭钱","他真的还了，还多给书院买了地。"]],
+[1045,"活字","杭州有个叫毕昇的布衣，把字一个个刻在胶泥上，能拆开重排。",["用来印菜单","每天换菜不用重刻，你是活字的第一批商业用户。"],["把字打乱重排着玩","你拼出了一句不错的词，可惜没人信是你写的。"],["烧一套粗话专用的","销路很好，只是没有一件传世，专家很遗憾。"]]]},
+{y:1090,era:"两宋之交",who:"京口的鼓手",c:"#6a040f",bad:5,say:"同届里有秦桧，群主能不能管一下",mate:"韩世忠、秦桧",pop:"1110年在册约4673万口",end:"你的鼓声停了很久，江面上还有人记得节拍。",
+n:[[1121,"庆功宴","平定方腊，大军路过京口。一个喝闷酒的小军官，引起了一位姑娘注意。",["为他们奏一整夜","军官叫韩世忠，姑娘后来被叫做梁红玉。"],["打着拍子犯困","你错过了一段传奇的开头，只记得曲子很长。"],["起哄让他们拼酒","姑娘赢了。"]],
+[1130,"黄天荡","韩世忠用八千人堵住了金兵十万，战鼓从江上响起来。你四十岁。",["和她一起擂鼓","你的手破了，鼓没停。对方被困了四十多天。"],["负责在岸上煮姜汤","江风很冷，你的姜汤比军令管用。"],["驾小船去喊话骂阵","你骂得很有节奏，毕竟是鼓手。"]],
+[1142,"莫须有","岳飞死了。韩世忠去质问秦桧证据何在，秦桧说，莫须有。",["把这三个字记下来","你抄了很多份，塞进每一面鼓里。"],["把鼓收起来","韩世忠辞了官，天天骑驴游西湖，你偶尔陪着。"],["退出有秦桧的群","全群跟着你退了。后来他跪了很多年。"]]]},
+{y:1190,era:"金元之际",who:"太原的说书人",c:"#606c38",bad:5,say:"问世间情为何物，是我们这届先问的",mate:"元好问、耶律楚材",pop:"1207年金朝在册约4582万口",end:"户口册上你只占一行，故事里你占了一整夜。",
+n:[[1205,"大雁","十五岁的元好问赶考路上，买下两只殉情的大雁，埋在了河边。",["帮他垒坟头","他说叫雁丘。你那天忘了考试的事。"],["远远看着","你没说话，回家后对你家的鹅好了很多。"],["问能不能炖了","他看了你很久，然后写出了那首词。"]],
+[1214,"首都搬家","蒙古人压境，金朝把都城从中都迁到汴京，路上全是人。",["跟车队走到底","三千车宝物走前面，你的一口锅走后面。"],["不走了","你说搬来搬去，故事总要有人留下来听。"],["拦路问为什么不守","一个士兵说，他也想知道。"]],
+[1236,"重新数人","耶律楚材劝大汗别把中原变牧场，留着人收税更划算，于是编户籍。",["当登记员","很多村子你去了，只写下一个字：空。"],["随便报了个名字","你从此成了另一个人，活得倒也自在。"],["要求按户征税，不按人","楚材也这么主张。这一条，少逼死了很多人。"]]]},
+{y:1590,era:"明末",who:"西湖上的船夫",c:"#1f4e5f",bad:4,say:"大雪三日，半夜有人要看雪，给多少钱都不该接这单",mate:"张岱",pop:"1602年在册约5631万人",end:"你只说了一句话，就被写进了每个中学生的课本。",
+n:[[1616,"灯会","绍兴元宵，满山都是灯。公子哥张岱提着一盏，看什么都高兴。",["一晚上划三十趟","你的船上也挂了灯，湖里有两轮月亮。"],["停船看灯","你少赚了三钱银子，记了三十年。"],["跟公子比谁的灯好","他输了，第二天送来一整箱灯。"]],
+[1632,"湖心亭看雪","大雪三日，湖上没有人声。半夜更定，张岱说要去湖心亭。",["二话不说开船","到了亭子，居然已经有两个人在喝酒。"],["说太冷了，明天吧","他说明天雪就没了。你叹口气，穿上了蓑衣。"],["当面说他痴","你又嘟囔一句：更有痴似相公者。这句火了四百年。"]],
+[1646,"国破家亡","张岱家没了，躲进山里写书，常常断粮。你五十六岁。",["划船给他送米","他用一段旧梦跟你换，你说够了。"],["还在湖上漂着","客人换了衣服和发式，雪还是那场雪。"],["帮他藏起书稿","他写了一辈子的明史，没有人敢看。你看不懂，但你敢藏。"]]]},
+{y:1690,era:"康乾之间",who:"扬州盐商家的小厮",c:"#0f5e56",bad:2,say:"老板比谁有钱，方式是往江里撒金箔",mate:"郑板桥",pop:"1741年在册约1.43亿人",end:"你见过真正的富，所以你最喜欢那张难得糊涂。",
+n:[[1711,"财神进考场","江南乡试，盐商子弟中了一片，考生把财神抬进了孔庙。",["帮忙抬财神","财神很沉，你们换了三次肩。"],["在家数银子","老板的儿子也在榜上，连名字都写错了。"],["改贡院门匾为卖完","贡字改卖，院字改完。全城笑了一个月，真的有人被查办了。"]],
+[1738,"斗富大会","盐商们比排场，有人养一百匹马，有人往山上放金箔看它飞。",["策划一场更大的","你让金箔排成了一行字，风一吹，全是错别字。"],["在下风口坐着","那天你口袋里飞进来不少。"],["说不如修座桥","老板愣了愣，居然修了，刻的是他的名字。"]],
+[1753,"板桥卖画","同届同学郑板桥辞官回扬州，明码标价：大幅六两，赖账的别来。",["给他当经纪人","你劝他多画牡丹，他只画竹子。"],["讨了幅小竹子挂床头","风大的晚上，你觉得它在响。"],["用狗肉换一幅字","传说有个盐商就是这么得手的。你知道内情，没说。"]]]},
+{y:1890,era:"民国",who:"徽州茶商家的孩子",c:"#8c1c13",bad:5,say:"我见过一麻袋钱买一斤米，你们管这叫通胀？",mate:"胡适、陶行知、徐悲鸿",pop:"清末民初约4亿人",end:"你换过五种钱，最后发现最保值的是会泡茶。",
+n:[[1910,"留美考试","庚款招考，七十个名额。同届同乡胡适考了第五十五名。你二十岁。",["考了第七十一名","你拿着榜单看了很久，差的那一名，叫命运。"],["不考了，回家炒茶","火候到了的时候，满屋子都是春天。"],["问考题能不能用中文","考官用英文回答了你。"]],
+[1920,"国语课本","小学课本改成了白话。第一课不再是天地玄黄，而是人手足刀尺。",["回村办新学堂","你教的第一个字是人，写得很大。"],["两种都念给孩子听","他睡着得一样快。"],["让女儿一起上学","族里开会反对。你说，那我给她单开一间。"]],
+[1948,"金圆券","政府换发新钞，几个月就成了废纸。你五十八岁。",["领到工资立刻跑去买米","你跑得比二十岁还快，米价跑得比你更快。"],["拿钞票糊墙","面额很大，墙面看起来很富。"],["全部换成茶叶","你又回到了以物换物。公元14年的那位同行，深表理解。"]]]},
+{y:1990,era:"互联网年代",who:"收藏了没看的你",c:"#1d5fa8",bad:3,say:"刚学会卷，就到了35岁。我先哭为敬",mate:"你，和同学群里潜水的人",pop:"1990年普查约11.60亿人（含港澳台）",end:"你说自己老了，又偷偷买了一个盲盒。剧本还长。",
+n:[[2008,"十八岁","那年有雪灾、地震和奥运会，你坐在考场里，忽然觉得自己长大了。",["把志愿填满","你去了很远的城市，火车票攒了一抽屉。"],["偷菜到半夜","闹钟响了，你收了同学三根萝卜。"],["在空间写下不做大人","十几年后它被推送给你，你连夜设为仅自己可见。"]],
+[2015,"万众创业","咖啡馆里都在谈融资。你二十五岁，有人拉你入伙。",["通宵改商业计划书","第三十七版。投资人问，你们怎么赚钱。"],["继续上班摸鱼","公司倒了三家，你的工位一直很稳。"],["辞职信写想去看看","那年很火，你真去了，回来晒成了另一个人。"]],
+[2025,"三十五岁","招聘写着三十五岁以下。你看了看身份证，又看了看招聘。",["下班继续学新技能","收藏夹已经一千多条，你今晚决定打开第一条。"],["拿着赔偿休息半年","你重新学会了午睡，这是大学之后的第一次。"],["去掉简历上的年龄","对方问怎么没写。你说，看能力。对面笑了，你也笑了。"]]]}
+];
+/* 补齐的 46 届 */
+G60.push(
+{y:60,era:"东汉",who:"洛阳刻石的工匠",c:"#5b2c6f",bad:2,say:"我们打完胜仗，会上山刻字发个置顶",mate:"许慎（约58年）",pop:"57年在册约2101万人",end:"你刻的字风吹了两千年，还能认出一半。",
+n:[[79,"白虎观大会","皇帝召集学者开会，逐条统一经书的解释。你十九岁，在门外磨石头。",["把每条都记下来","会开了很久，你比参会的人还熟。"],["靠着石头打盹","你睡醒，他们还在讨论第一条。"],["进去问能不能说人话","门口的老先生小声说，他也想问。"]],
+[89,"燕然山","窦宪大破匈奴，要在山上刻字。班固写文案，你负责凿。",["一夜刻完","字很深，两千年后真的被找到了。"],["刻累了看会儿草原","你是第一批打卡燕然山的内地游客。"],["角落刻上自己名字","风化了。考古学家说此处有一团不明划痕。"]],
+[100,"有人在数字","许慎把九千多个汉字挨个讲清来历。你四十岁，被请去核对字形。",["核对到眼花","你从此不敢随便写错别字。"],["只查自己名字","查完发现，爹妈给你取了个意思很怪的字。"],["申请收录自造字","许慎问怎么念。你没想好。"]]]},
+{y:260,era:"西晋",who:"吴郡来的北漂",c:"#1f4e5f",bad:4,say:"亡国那年我二十，第二年就有人催我去首都上班",mate:"陆机、陆云",pop:"280年在册约1616万人",end:"你一直想回去听一次家乡的鹤叫。",
+n:[[280,"吴国没了","晋军的船顺江而下，铁链也没拦住。你二十岁，户口忽然换了国家。",["连夜学洛阳话","你一开口，北方人说你是哪个岛来的。"],["关门读书","同届陆机也关了门，一关将近十年。"],["坚持说自己是吴国人","收税的说，行，那吴国的税也交一下。"]],
+[289,"去洛阳","陆机兄弟北上求职，一夜成名。你跟着去了，二十九岁。",["天天投简历","面试官指着羊奶酪问，你们那有这个吗。"],["在出租屋煮莼菜","满屋子都是家乡的味道，邻居以为着火了。"],["回敬他我们有莼菜羹","这句后来被算在陆机头上，你不计较。"]],
+[303,"八王混战","陆机被推去当统帅，败了，临刑前说想再听听华亭的鹤叫。",["替他收好文稿","文章留下来了，你抄得很慢。"],["当天就辞职回乡","路上你真的听见了鹤，站了很久。"],["当众说他冤","没有人接话，可每个人都低下了头。"]]]},
+{y:360,era:"东晋",who:"彭泽县的小吏",c:"#606c38",bad:3,say:"裸辞鼻祖是我前同事，他上了八十多天班",mate:"陶渊明、刘裕",pop:"东晋没有留下可靠的户口数",end:"你没有辞过职，但你一直羡慕那个人走路的样子。",
+n:[[383,"淝水","苻坚说把鞭子扔进江里就能断流。你二十三岁，站在人少的那边。",["冲在最前面","对面自己先跑了，你追得莫名其妙。"],["等他们先动","他们往后退了一步，然后就停不下来了。"],["大喊秦军败了","真的喊赢了。你嗓子哑了半个月。"]],
+[403,"桓玄称帝","他登基那天，龙椅下的地忽然塌了。你四十三岁，负责扶人。",["赶紧圆场","有人抢先说：圣德太重，大地承受不起。你输了。"],["低头憋笑","憋得很辛苦，回家笑了一晚上。"],["如实记进日志","日志没收了，可全城当晚就知道了。"]],
+[405,"同事裸辞","上级来检查，要求穿正装迎接。陶县令说不为五斗米折腰，走了。",["接手他全部工作","交接文件只有一首诗。"],["跟他去东篱坐坐","菊花很好。他说下次带点酒。"],["当场也把腰带解了","解完想起家里有五口人，又系上了。"]]]},
+{y:460,era:"南朝",who:"建康城里的抄写员",c:"#3d405b",bad:3,say:"我老板的老板，后来自己当了皇帝。朋友圈要经常维护",mate:"萧衍、刘勰",pop:"464年刘宋在册约469万人",end:"三朝皇帝都用过你抄的公文，没有一个记得你的名字。",
+n:[[489,"人死了有没有魂","范缜说没有，宰相请来一屋子高僧跟他辩论。你二十九岁，做记录。",["逐字记下全场","范缜赢了，你的手废了。"],["听睡着了","你梦见两边都说服了你。"],["举手问魂穿不穿衣服","全场安静，这个问题后来真有人认真讨论过。"]],
+[492,"陶弘景挂衣而去","他把官服挂在宫门上，进山了。后来皇帝还要写信请教他。",["替他办离职手续","流程走了三个月，人早就在山顶了。"],["问山上还有床位吗","他回信说山中只有白云，没有床。"],["把自己官服也挂上去","第二天被风吹走了，还得赔。"]],
+[502,"老同事登基","萧衍建了梁朝。从前他和你在同一个文学沙龙蹭过饭。",["写贺表表忠心","他认出了你的字，夸你没退步。"],["就当没这回事","你说最好的关系，是不去打扰。"],["提醒他欠你一顿饭","他真还了，是素的。"]]]},
+{y:760,era:"中唐",who:"长安军营的厨子",c:"#a14a00",bad:4,say:"有一次兵变，起因是饭难吃。我当时就在后厨",mate:"韩愈、薛涛",pop:"820年在册约1576万人",end:"历史说民以食为天，你说主要是别太难吃。",
+n:[[780,"两税法","税改成一年交两次，按家产算。你二十岁，家产是一口锅。",["把锅如实上报","登记的人看了看锅，叹气划掉了。"],["躺着等新政策","新政策到了，又附了三张补充说明。"],["问加征算不算税","他说那叫另外的价钱。"]],
+[783,"一顿糙饭","泾原兵冒雨来到长安，领到的是糙米和菜饼，一脚踢翻，反了。",["赶紧重做一桌","菜上桌时，人已经打进皇宫了。"],["躲进米缸","缸是空的，这就是问题所在。"],["拿账本给他们看","你指着克扣的那一行。他们看完，更气了。"]],
+[803,"韩愈掉牙了","同届韩愈三十五岁，写了首长诗，专门讲自己牙齿一颗颗掉。",["为他研发软食","炖得极烂，他夸你有古文之风。"],["陪他一起嚼豆腐","你数了数自己的牙，也不太乐观。"],["劝他写点别的","他改写了脱发。"]]]},
+{y:860,era:"晚唐",who:"长安的守门人",c:"#6a040f",bad:5,say:"我守的门，连同我守的城，后来被拆了装船运走",mate:"王审知",pop:"960年宋初只有约97万户",end:"你交出钥匙的那天，已经没有门可以开了。",
+n:[[881,"黄巢进城","皇帝跑了，黄巢坐着金色的车进来，说让大家安居如常。你二十一岁。",["照常开关城门","两边的人都从你这儿走过，都没给小费。"],["装死三天","你睡得太真，差点被抬走。"],["问他落榜那首诗","他说那是年轻时写的。看得出他很得意。"]],
+[904,"拆掉长安","朱温逼皇帝迁都洛阳，把宫殿民房都拆了，木料丢进河里漂走。",["护下一块门匾","你把它当床板，睡了很多年。"],["坐在河边看房子漂过去","你认出了自己家的房梁。"],["抱着柱子不放","拆迁队很有耐心，连你一起抬上了船。"]],
+[907,"唐，没了","最后一位皇帝写了让位诏书。你四十七岁，听说时正在喝粥。",["把粥喝完去上班","新单位的章还没刻好，你先休了三天假。"],["给自己放个长假","你去看了看李白写过的那些地方，大都没了。"],["继续用天祐年号记账","远处还有好几个地方，也跟你一样。"]]]},
+{y:1160,era:"南宋",who:"铅山鹅湖寺的杂役",c:"#2f5233",bad:3,say:"我端茶的那场辩论，后来写进了哲学史",mate:"铁木真",pop:"1190年代南宋在册约2800万口",end:"理学家走了，词人也走了，鹅还在湖里。",
+n:[[1175,"鹅湖之会","朱熹和陆九渊在寺里吵了好几天，一个说多读书，一个说先找本心。",["两边笔记都抄","你抄完发现，自己既没读懂也没找到。"],["去湖边喂鹅","鹅也分成两派，叫声一样大。"],["问到底谁赢了","两人同时说，这不是输赢的问题。然后继续吵。"]],
+[1188,"辛弃疾等朋友","大雪天，陈亮来找辛弃疾，两人喝酒十天，走后他又冒雪去追。",["连夜温酒","你一晚上热了二十几壶，听完了整部兵法。"],["在旁边烤火睡着","你梦里吹角连营。"],["劝他别追了","他没听。雪太深，没追上，回来写了首词。"]],
+[1206,"两件大事","南边北伐失败了，北边有个同届同学统一了草原，改名成吉思汗。",["打听草原的消息","商人说那边的人不停地笑，你睡不着。"],["当作很远的事","确实很远，要再过七十年才到。"],["写信祝贺同届同学","信没寄到。这可能是好事。"]]]},
+{y:1260,era:"宋元之际",who:"湖州管家的丫鬟",c:"#a4133c",bad:4,say:"我家小姐写首词就保住了婚姻，你们还在吵架",mate:"管道昇",pop:"1290年在册约5983万人",end:"她把两个人写进一团泥里，你是捏泥的那个。",
+n:[[1276,"临安降了","太后带着小皇帝递了降表。你十六岁，湖州的桑叶照样绿。",["把桑叶摘完再哭","蚕不等人，这是你很早就懂的道理。"],["听大人叹气","他们叹了一整年，你学会了分辨每种叹气。"],["问为什么没人拦","祖父说，拦的人都在海上。"]],
+[1293,"进大都","小姐嫁给了赵孟頫，你跟去北方。通惠河刚通，船能开进城里。",["苦练北方话","你教会了隔壁蒙古大娘包粽子。"],["坐在河边看船","船从你老家来，带着湿漉漉的味道。"],["让老爷自己磨墨","他磨了，写得确实更好了。"]],
+[1310,"老爷想纳妾","小姐写了首《我侬词》：你泥中有我，我泥中有你。老爷看完不提了。",["抄了三十份卖给邻居","那一年湖州没有人纳妾。"],["在门外松了口气","你终于可以放下手里的擀面杖。"],["建议顺便再写份协议","小姐说，有道理，拿纸来。"]]]},
+{y:1460,era:"成化弘治",who:"北京糕点铺的伙计",c:"#9b2226",bad:3,say:"出过一位只娶一个老婆的皇帝，全行业震惊",mate:"祝允明",pop:"1491年在册约5328万人",end:"你送糕进过西厂，也进过东宫，总结是都嫌太甜。",
+n:[[1477,"西厂开张","太监汪直化装成平民满街打听。你十七岁，总觉得买糕的人眼神不对。",["每块糕包得无可挑剔","他回去写报告：此铺可疑，太干净了。"],["少说话","从此你的招牌动作是微笑。"],["问他要不要办会员","他办了，用的是化名。"]],
+[1488,"只娶一个","新皇帝朱祐樘只要张皇后一个人，大臣急得天天上书。",["推出双人糕","卖爆了，但必须两人一起来才肯卖。"],["觉得挺好","你说少一点人，少一点事。"],["写信让大臣管好自己","匿名的。可惜信封上有糖霜。"]],
+[1507,"立着的皇帝","刘瑾管着朝廷，京城都说有两个皇帝，一个坐着，一个站着。",["给两边都送糕","站着的那位回礼更贵。"],["把店搬到郊区","三年后他倒了，你又搬了回来。"],["推出站着吃八折","名字太巧，你连夜撤了活动。"]]]},
+{y:1660,era:"康熙年间",who:"北京戏班跑龙套的",c:"#b3261e",bad:3,say:"看场戏丢了官，听过吗？票是我卖的",mate:"赵执信、方苞",pop:"1741年在册约1.43亿人",end:"台上你演过九次皇帝，都没有台词。",
+n:[[1679,"大地震","三河、平谷一带大地震，京城房子倒了一大片。你十九岁。",["整夜扒砖救人","你扒出来七个人，其中一个后来成了你师父。"],["睡在戏箱上","戏服很暖和，你盖着龙袍过了一个月。"],["搭台给灾民演喜剧","笑声断断续续，但一直没停。"]],
+[1689,"《长生殿》","国丧期间私下演戏，被人告了。赵执信丢了官，洪昇也被除了名。",["戏演完再跑","你跑龙套的本事，第一次真用上了。"],["那晚恰好请病假","你病得很及时，大家都问你怎么知道的。"],["坚持把戏服带走","那套戏服后来又演了三十年。"]],
+[1712,"再生不加税","康熙说，从今往后新添的人口，不再加收人丁税。你五十二岁。",["回家把瞒报的都报上","里正数了半天：你家怎么忽然多了六口。"],["等等再报","你怕是钓鱼。几年后发现是真的。"],["问以前交的能退吗","全场鼓掌，然后散会。"]]]},
+{y:1760,era:"乾嘉年间",who:"苏州沧浪亭的邻居",c:"#33658a",bad:3,say:"隔壁小两口没什么钱，但每天都在过情人节",mate:"沈复、芸娘、嘉庆皇帝",pop:"1790年在册约3.01亿人",end:"他写了一本书，书里有月亮和粥，还有你借过的碗。",
+n:[[1780,"藏起来的粥","芸娘当年偷偷给沈复留粥，被亲戚撞见，笑了很多年。今天他们成婚。",["帮忙摆了三十桌","新娘在吃素，新郎陪着她谈书到半夜。"],["专心喝喜酒","你记得那晚月色，不记得怎么回的家。"],["当众又提起那碗粥","芸娘脸红了。沈复说，那碗最好喝。"]],
+[1790,"徽班进京","乾隆过寿，徽班北上唱戏，唱着唱着就不走了。",["跟去北京学戏","你的苏州口音唱花脸，别有一种温柔。"],["在家听昆曲","有人说昆曲老了，你说老了才好听。"],["说以后会改叫国剧","没人信。你也是瞎猜的。"]],
+[1808,"沈复要去琉球","芸娘已经不在了。沈复收拾行李出海，把手稿托给你看。",["通宵读完","你读到坎坷那一卷，天亮了。"],["留着慢慢看","手稿后来少了两卷，你一直很心虚。"],["劝他再写一卷快乐的","他说快乐的都在第一卷了。"]]]}
+);
+G70.push(
+{y:70,era:"东汉",who:"班超手下的兵",c:"#7a3b1e",bad:3,say:"延迟退休？我领导七十一岁才批下来",mate:"张衡",pop:"75年在册约3413万人",end:"你去过最远的西边，带回来的全是口音。",
+n:[[91,"驻外员工","班超当了西域都护，带着千把人管着几十个国家。你二十一岁，刚报到。",["学会四门外语","每门都只会砍价和道歉。"],["抱着哈密瓜晒太阳","你给家里写信：此处瓜甜，勿念。"],["问能不能报销骆驼","班超说，你要先有一头骆驼。"]],
+[97,"甘英找罗马","甘英奉命出使大秦，走到海边，船夫说渡海要带三年口粮。你也在队里。",["算了算干粮","算完大家都沉默了，然后一起掉头。"],["坐在海边看日落","你大概是当时看过最西边日落的汉朝人。"],["说船夫在骗人","后世学者也这么怀疑，可惜你没有证据。"]],
+[102,"领导退休了","班超说不求回到酒泉，只愿活着进玉门关。妹妹班昭上书才批下来。",["护送他回洛阳","他到家一个月就走了。你一路没敢走快。"],["自己也申请退休","回复：你才三十二。"],["联名要求明确年限","批文说，此事从长计议。"]]]},
+{y:270,era:"两晋",who:"刘琨祖逖的室友",c:"#264653",bad:5,say:"两个室友半夜听见鸡叫就起来练剑，我想退宿",mate:"刘琨、祖逖（266年）",pop:"280年在册约1616万人",end:"他们都成了成语，你成了那只鸡的主人。",
+n:[[290,"闻鸡起舞","半夜鸡叫，祖逖一脚踢醒刘琨：这是好声音。你二十岁，睡下铺。",["跟着起来练","你练了三年，主要练成了黑眼圈。"],["蒙住头接着睡","你做梦都在被剑风吹。"],["第二天炖了鸡汤","两人边喝边夸，没问鸡是哪来的。"]],
+[300,"石崇的园子","首富石崇用蜡烛当柴烧，今天被抄家，还说这些人是贪我的钱。",["帮忙清点家产","数到珊瑚树时，你的笔没墨了。"],["远远看一眼","你说钱太多的房子，没有一间睡得踏实。"],["捡走一根蜡烛","点了一个冬天，你觉得也就那样。"]],
+[313,"中流击楫","祖逖带着一百多户人渡江北伐，到江心敲着船桨发誓。朝廷给了他粮，没给兵器。",["一起敲桨","你敲断了一根，被安排去捞。"],["晕船，趴着发誓","誓言有效，姿势不限。"],["问兵器在哪领","他说到对岸自己打。真的自己打了。"]]]},
+{y:370,era:"十六国",who:"长安译场打杂的",c:"#a14a00",bad:4,say:"为请一位翻译，老板们打了两场仗",mate:"拓跋珪",pop:"十六国没有留下可靠的户口数",end:"你没有成佛，但你帮很多句子找到了中文。",
+n:[[399,"六十多岁的背包客","法显六十多岁，嫌经书不全，要走路去印度。你二十九岁，在城门口卖饼。",["送他一袋干饼","十几年后他还记得，是芝麻的。"],["觉得膝盖疼","光听路线你就累了。"],["劝他办退休","他说，正因为老了才要快点。"]],
+[401,"鸠摩罗什来了","抢了他十几年，终于请到了长安。八百多人围着他译经。",["挤进去做记录","你写下色即是空，写完愣了很久。"],["在廊下听他念梵语","一个字不懂，可是很好听。"],["建议译短一点","他说有理，于是心经很短。你逢人就讲。"]],
+[412,"他真回来了","法显坐船漂到山东，以为到了别的国家，看见藜菜才知道是汉地。",["赶去接他","同去的十个人，回来的只有他。"],["读他写的游记","你躺着走完了三十个国家。"],["问他后悔吗","他说回想走过的地方，不觉心动汗流。"]]]},
+{y:470,era:"北魏",who:"平城的鲜卑小贵族",c:"#52489c",bad:3,say:"老板说去打仗，结果是搬家，还让我们改姓",mate:"郦道元",pop:"北魏盛时约五百余万户",end:"你改了姓、衣服和口音，只有梦里还在骑马。",
+n:[[494,"说好的南征","大雨下了一个多月，孝文帝带三十万人走到洛阳。大臣求别打了，他说那就迁都吧。",["当场表态支持","你的靴子还没干，就分到了一块地。"],["冬天溜回平城","他真的允许怕热的老臣夏天在洛阳，冬天回北方。你装老。"],["说你是不是早想好了","他笑了笑。果然早想好了。"]],
+[496,"改姓","皇帝自己改姓元，步六孤改姓陆，独孤改姓刘。三十岁以下还得说汉话。",["一口气改全套","你妈喊你新名字，全院没有人应。"],["躲在家里说鲜卑话","对着马说，马很感动。"],["申请姓一个最酷的","登记处说，只剩下王了。"]],
+[516,"永宁寺塔","洛阳盖了一座极高的塔，百里外都看得见。同事郦道元在写一本讲河的书。",["陪他量每条河","你们走到三峡，才发现他其实没去过。"],["躺在塔下数铃铛","风一吹，十里外都听得见。"],["问塔高得有没有必要","十八年后它烧了三个月。没人再问。"]]]},
+{y:570,era:"隋",who:"洛阳丰都市的饭馆老板",c:"#bc4b00",bad:4,say:"公司为了面子让外宾吃饭不花钱，账至今没结",mate:"窦建德",pop:"609年在册约4602万人",end:"盛世请客，乱世买单，你两顿都在场。",
+n:[[605,"营建东都","隋炀帝一个月征两百万人修洛阳，第二年就修好了。你三十五岁。",["开流动快餐车","你第一次知道两百万份盒饭是什么概念。"],["远远搬把椅子看","早上还是空地，晚上就有城墙了。"],["问工钱什么时候结","工头说，下一朝。"]],
+[610,"外宾免单","正月里外国商人来洛阳，树上缠满丝绸，吃饭一律不要钱。",["笑着喊中国丰饶不收钱","你喊到第三天，声音有点抖。"],["关门说装修","官府派人来帮你把门拆了。"],["外宾问为何有人没衣服穿","†你替他翻译了出来，还翻译得很大声。"]],
+[618,"江都来的消息","皇帝照着镜子说，这么好的头颅，谁来砍呢。后来真有人动手。",["换块新招牌接着开","新朝的客人吃得朴素，但付钱。"],["歇业三天","你把免单的账本烧了火，火很旺。"],["把欠条寄给新皇帝","李渊回信：前朝债务，概不负责。"]]]},
+{y:670,era:"武周盛唐",who:"酷吏衙门的文书",c:"#8c1c13",bad:4,say:"请君入瓮那天，火是我生的",mate:"张九龄",pop:"705年在册约3714万人",end:"你写了一辈子口供，没有一句是自己的。",
+n:[[691,"请君入瓮","来俊臣问周兴：犯人不招怎么办？周兴说，烧口大缸。你二十一岁，在旁倒酒。",["火速把缸抬来","你办事效率太高，周兴看你的眼神很复杂。"],["低头数花生","一共二十三颗，你什么也没听见。"],["悄悄少放点柴","缸是温的。周兴觉得像泡澡。"]],
+[702,"武举开考","朝廷头一回考武艺，骑马射箭，还要比举重和长相。",["练了半年举重","你举起来了，只是放不下来。"],["报名当裁判","你坐着就看完了全国最壮的人。"],["问长相怎么打分","考官看看你，说你先别问。"]],
+[716,"蝗虫","山东闹蝗灾，百姓只敢烧香。宰相姚崇说，挖坑，点火，烧。",["一夜烧了十四石","从此你听见翅膀声就兴奋。"],["撒把盐烤着吃","你发现了一条更可持续的路线。"],["驳斥杀虫伤和气","你说那饿死人就不伤和气？姚崇当场要给你升职。"]]]},
+{y:870,era:"唐末五代",who:"幽州城的当铺伙计",c:"#495057",bad:5,say:"我们老板让大家用泥巴做的钱，真钱他埋山里了",mate:"耶律阿保机",pop:"960年宋初只有约97万户",end:"你见过泥钱、铁钱和新造的字，最后只信粮食。",
+n:[[906,"泥钱","节度使刘仁恭把铜钱全收走藏进山里，让百姓用泥做的钱。",["苦练辨别真假泥钱","后来你发现，没有区别。"],["自己在家捏","下雨那天，你的积蓄化了。"],["拿泥钱去交税","收税的愣住了，这是他们没想到的。"]],
+[916,"邻居建国了","同届同学阿保机在草原上称了皇帝。按规矩首领三年一换，他不换。",["跨境做盐生意","据说他请各部首领吃盐宴，你供的盐。"],["装作不知道","幽州离得太近，这很考验演技。"],["问那三年一换的规矩呢","问过的人，都被请去吃饭了。"]],
+[920,"契丹字","他们造了三千多个新字，长得像汉字，又一个都不认识。",["报班学习","你学会了，可是全城没人能给你批改。"],["看图猜意思","你猜那封信在夸你，其实是催债。"],["偷塞一个自创字进去","一千年后的学者，至今没破译它。"]]]},
+{y:970,era:"北宋",who:"成都银匠铺的学徒",c:"#9b2226",bad:2,say:"隔壁打鼓卖艺的姑娘，后来管了整个大宋",mate:"刘娥（约969年）",pop:"1006年在册约1628万口",end:"你打过最得意的一件首饰，戴在一个没穿龙袍下葬的人头上。",
+n:[[993,"均贫富","茶贩王小波起事，说我讨厌贫富不均，今天为你们均一均。你二十三岁。",["把铺子里的银子熔了藏好","熔成了一个尿壶，没人查。"],["关店睡觉","他们敲门，你说这里已经很贫了。"],["问均到我这还剩多少","人家真给你算了，还倒找你一斗米。"]],
+[1012,"新稻种","皇帝派人从福建取来占城稻，不怕旱，熟得快，一年能多收一季。",["试种三亩","全村围着看你的田，你比稻子还紧张。"],["等别人先种","秋天你吃着邻居的新米，说下次一定。"],["改良出稻米点心","人口从此往上涨，你认为点心有功劳。"]],
+[1022,"邻居垂帘听政","刘娥成了太后，有人献图劝她当武则天，她扔在地上。",["进京送一套银头面","她认出了四川的花纹，看了很久。"],["跟街坊吹牛","说你听过她打鼓。没人信，可这是真的。"],["写信问她想不想试试龙袍","她后来真穿了一次，去了太庙。"]]]},
+{y:1070,era:"北宋",who:"杭州挖西湖的民工",c:"#006d77",bad:4,say:"苏堤，我挖的。东坡肉，我吃的。就是没加班费",mate:"叶梦得、惠洪",pop:"1083年在册约2497万口",end:"别人看见的是西湖，你看见的是二十万个工时。",
+n:[[1090,"苏堤","苏轼知杭州，湖里长满水草，他让大家挖出来堆成一条堤。你二十岁。",["一天挖两班","苏轼来工地吃饭，吃的和你一样。"],["抱着猪肉睡着了","那块肉慢火炖过头，出奇地好吃。"],["建议堤上种桃柳","他说正有此意，你坚持是你先说的。"]],
+[1105,"花石纲","皇帝爱奇石，官差见好石头就贴黄条，拆墙拆桥也要运走。",["当运石头的纤夫","一块石头，几千人拉。它进京后还封了侯。"],["把院里的石头涂丑","你家是整条街唯一没拆墙的。"],["给官差家的石狮子贴条","第二天它真的被运走了。"]],
+[1120,"方腊来了","被石头逼急的人造了反，占了杭州。你五十岁。",["保护苏堤上的树","两边打仗都绕开了那几棵柳树。"],["划船到湖心躲着","湖面上漂着很多跟你一样的人。"],["加入，去找收石头的算账","那天大家把花石堆在一起，推进了湖里。"]]]},
+{y:1170,era:"南宋",who:"净慈寺门口卖肉的",c:"#2a6f97",bad:2,say:"有位和尚天天来赊肉，账算在佛祖头上",mate:"真德秀",pop:"1223年在册约2832万口",end:"你的赊账本上，全是同一个疯和尚的名字。",
+n:[[1194,"皇帝不去葬礼","光宗怕老婆，父亲的丧礼都不出席，满朝大臣干脆换了个皇帝。",["写了副挽联帮忙撑场","字太好，被贴在了宫门口。"],["听完去哄自己老婆","这是一次很及时的学习。"],["说他该去看看大夫","后人也觉得他是真病了。"]],
+[1201,"临安大火","烧了四天，五万多家没了房子。你三十一岁，提着桶跑。",["组织水龙队","你练出了一支队伍，后来一听锣声就先跑三步。"],["坐在湖里看天","水面也是红的，那晚没有人说话。"],["要求街道加宽","加宽了，第二年又被摊子占满，包括你的。"]],
+[1209,"道济走了","那位疯疯癫癫、爱酒爱肉的和尚圆寂了，后来大家叫他济公。",["整理他的故事","你只写了十个，传着传着变成了三百个。"],["坐在门口留一碗肉","第二天碗空了，可能是猫。"],["把赊账本送去寺里","方丈翻了翻，真的全付了。"]]]},
+{y:1270,era:"宋元之际",who:"松江乌泥泾的织女",c:"#0f5e56",bad:4,say:"有位大姐从海南回来，直接让全镇产能翻三倍",mate:"黄公望（1269年）、张养浩",pop:"1290年在册约5983万人",end:"衣被天下那四个字，里面有一根线是你纺的。",
+n:[[1279,"崖山","南宋最后的船队沉在了海上。你九岁，只记得大人忽然都不说话。",["继续学纺线","线一直断，祖母说今天断了也没关系。"],["趴在门槛上","你看着海的方向，什么也看不见。"],["问还会有春天吗","第二年棉花照样开了。"]],
+[1295,"黄道婆回来了","她逃婚去了崖州几十年，带回一套织布的本事，教给所有人。",["做第一个徒弟","一手三根纱，你练到梦里手指还在动。"],["先盖盖她织的被子","盖了一晚，第二天你也去拜师了。"],["问当年逃婚怕不怕","她说怕，又说踏板踩快点就忘了。"]],
+[1329,"潼关","关中大旱，六十岁的张养浩散尽家财去赈灾，写下兴亡都是百姓苦。",["织一批布送去","布换成了粮，你没有留名字。"],["听人唱那支曲子","你听到最后一句，把灯拨亮了些。"],["把这句绣在布上卖","绣得太醒目，官府订了一批，没看懂。"]]]},
+{y:1670,era:"康熙年间",who:"畅春园洋教士的听差",c:"#33658a",bad:1,say:"我陪外国人量遍了大清，鞋报销了九双",mate:"张廷玉、雍正皇帝",pop:"1741年在册约1.43亿人",end:"你脚下走出来的那张图，后来锁进了柜子里。",
+n:[[1699,"《桃花扇》","孔尚任写了本亡国的戏，满京城都在看，皇帝也连夜要剧本。",["替宫里跑腿借书","你在路上偷看了结局，哭着交了差。"],["蹭了个后排","前排的老先生哭得太响，你没听清台词。"],["问孔尚任为什么罢官","他说不知道。大家都说就是因为这本书。"]],
+[1708,"量地球","传教士奉命测绘全国，一路拉绳子、看星星。你负责扛仪器。",["学会算纬度","你回家给厨房也测了一下。"],["在星空下睡觉","这是大清最浪漫的差事。"],["要求把你老家画大点","洋先生说比例尺不允许。"]],
+[1713,"千叟宴","康熙六十大寿，请几千位老人吃饭。你四十三岁，年龄不够。",["去后厨帮忙","八十岁以上的老人，由皇子亲自倒酒。你倒第二轮。"],["在墙外闻香味","火锅味，你确定。"],["贴上白胡子混进去","汤太烫，胡子掉进去了。"]]]}
+);
+G80.push(
+{y:80,era:"东汉",who:"宫里造纸坊的女工",c:"#5b2c6f",bad:2,say:"我们的老板娘加班看文件，一看就是十几年",mate:"邓绥",pop:"88年在册约4336万人",end:"你捣过的树皮和破布，后来写满了所有人的故事。",
+n:[[105,"蔡伦的新配方","树皮、麻头、破布、旧渔网，捣烂了捞起来，就是纸。你二十五岁。",["试到第一百种配方","有一种特别香，因为你不小心倒进了粥。"],["躺在纸堆上歇会儿","软的。你意外发现了纸的另一种用途。"],["问能不能写女工的名字","纸上没写。今天补上了，就是你。"]],
+[106,"百日皇帝","皇帝才一百来天大，同届邓绥以太后身份管起了天下。",["给她供最好的纸","她批的每一份文件，你都认得纸纹。"],["哄小皇帝睡觉","朝会上最安静的，就是他。"],["建议给宫女开学堂","她真的办了学，你坐第一排。"]],
+[121,"《说文解字》交稿","许慎病了，儿子替他把书送进宫。写了二十多年，十几万字。",["连夜备好新纸抄录","你说以后的人查字，都会谢谢你。"],["翻到懒字看了看","没查到，你合上书，很安心。"],["问女字旁怎么这么多坏字","送书的年轻人脸红了，说回去问问。"]]]},
+{y:280,era:"两晋",who:"洛阳卖貂尾的",c:"#a14a00",bad:5,say:"公司总监太多，工牌不够用，拿狗尾巴凑",mate:"葛洪、温峤",pop:"280年在册约1616万人",end:"你卖过真貂，也卖过狗尾，客户都说看不出来。",
+n:[[301,"狗尾续貂","赵王篡位，见人就封官。官帽要插貂尾，貂不够了。你二十一岁。",["连夜加工狗尾","全城的狗那段时间都不出门。"],["说卖断货了","你躲过了一次清算，和很多条狗。"],["按官职大小卖假货","三个月后他倒了，退货的排了长队。"]],
+[306,"那位晋惠帝走了","就是问过百姓为什么不吃肉粥的那位。有人说他吃了一块饼，中毒了。",["打听是谁家的饼","各王府都说不是我。"],["煮一锅肉粥","你边吃边想，他其实也挺可怜。"],["说他也说过人话","他护过嵇绍，留着血衣不肯洗。你讲完，没人再笑。"]],
+[330,"葛洪炼丹","同届葛洪嫌北方乱，要去南方找丹砂，最后在罗浮山住下来。",["记录他的药方","有一条写着青蒿绞汁。一千六百年后，有人因它得了诺贝尔奖。"],["在山里睡到自然醒","你没吃丹药，所以活得比较久。"],["问有没有人真成仙","他说有。你问那人呢，他说成仙了。"]]]},
+{y:380,era:"十六国",who:"统万城的泥瓦匠",c:"#7a3b1e",bad:5,say:"甲方拿锥子验收，扎得进去就算我不合格",mate:"谢灵运、崔浩",pop:"十六国没有留下可靠的户口数",end:"王朝撑了二十几年，你砌的墙站到了今天。",
+n:[[413,"蒸出来的城","赫连勃勃修统万城，土要蒸过才能夯，验收时用铁锥扎墙。你三十三岁。",["每层多夯五十下","锥子断了，你活了。"],["偷偷多休息一刻","你靠着墙睡着，墙是热的，很舒服。"],["给锥子换个钝的","这是建筑史上一次伟大的工艺改良。"]],
+[418,"拿下长安","勃勃占了长安，有人劝他定都，他说还是喜欢我的统万城。",["回去继续加固","甲方的肯定，就是加更多的活。"],["留在长安逛几天","你摸了摸旧城墙，说这土没蒸过。"],["要求涨工钱","他心情好，给了，还给了个官。你没敢要。"]],
+[427,"城破了","北魏骑兵打来，城没破，人被骗出了门。拓跋焘进来骂：小国何必这么折腾百姓。",["把工具埋好","新老板也要修墙，你重新上岗。"],["坐在墙根晒太阳","墙还是热的。"],["指出墙没输，是人输了","新皇帝用手摸了摸墙，没说话。"]]]},
+{y:480,era:"齐梁",who:"建康宫里的小贩",c:"#bc4b00",bad:4,say:"有位老板在公司里摆摊过家家，自己当城管助理",mate:"陈庆之",pop:"464年刘宋在册约469万人",end:"你在宫里摆过摊，在洛阳看过花，最怀念的是收摊的时候。",
+n:[[500,"宫里开集市","东昏侯在宫里开了个集市，宠妃当市长，他卖肉。你二十岁，被拉来演顾客。",["认真讨价还价","他演得投入，真给你便宜了两文。"],["坐着喝豆浆","全宫只有你像个真顾客。"],["投诉他缺斤少两","潘妃判他打板子，他高兴得不得了。"]],
+[505,"一封信招降一支军队","丘迟写信劝叛将陈伯之回来：暮春三月，江南草长。他看完，带八千人回来了。",["把这封信背下来","后来你每次劝人，都先讲春天。"],["去江边看草","草真的长了，莺也在乱飞。"],["问为什么不早点写信","将军们互相看了看，说没想到。"]],
+[529,"白袍入洛","同届陈庆之不会骑马射箭，却带七千人一路打进了洛阳。",["跟着穿白袍冲","名师大将莫自牢，千军万马避白袍。你在里面。"],["在洛阳逛寺庙","你回来说，北方人也很讲究，没人爱听。"],["问回去的路线","山洪冲散了队伍，他剃成和尚走回来的。你也是。"]]]},
+{y:680,era:"盛唐",who:"长安的私房菜厨子",c:"#b3261e",bad:1,say:"升职要请老板吃饭，菜单五十八道，我做的",mate:"唐玄宗、鉴真、孟浩然",pop:"755年在册约5292万人",end:"盛唐在别人诗里，在你锅里。",
+n:[[710,"烧尾宴","韦巨源升了官，请皇帝吃饭，光菜单就有几十道，还有一组面做的乐队。你三十岁。",["捏完七十个面人","皇帝舍不得吃，你白捏了。"],["偷吃一口甜雪","你后来再也没吃过那么好吃的东西。"],["菜单上加一道拍黄瓜","全场最先光盘的就是它。"]],
+[728,"同学没考上","孟浩然四十来岁来长安应考，落榜了，写了句不才明主弃。",["给他做碗热汤面","他说要回襄阳，你包了三张饼。"],["陪他一起发呆","那天春眠，你们都没听见鸟叫。"],["劝他别当皇帝面念","传说他真念了。玄宗说，是你没来找我。"]],
+[743,"第一次东渡","同届鉴真答应去日本，弟子们不说话，他说那我去。你六十三岁，管干粮。",["备足三个月的饼","第一次被人举报，饼大家分着吃了。"],["在岸上等他回来","他回来了五次，第六次才没回来。"],["问非去不可吗","他说是为法事，何惜身命。你又多烙了一锅。"]]]},
+{y:780,era:"中晚唐",who:"长安宫中染坊的工人",c:"#4a4e69",bad:3,say:"同事算了一卦，说能进宫吃饭，结果真打进去了",mate:"牛僧孺、李德裕",pop:"820年在册约1576万人",end:"史书上那顿荒唐的晚饭，你就坐在桌子另一头。",
+n:[[804,"《莺莺传》","元稹写了篇小说，说朋友始乱终弃，大家都怀疑那朋友就是他。",["抄本传遍染坊","染坊姑娘们一致认为，该把他染成绿的。"],["当故事听听","你说小说嘛，别太当真。没人同意。"],["写个续集让莺莺骂回去","很受欢迎，后来又有人给改成了大团圆。"]],
+[817,"雪夜","李愬趁大雪奔袭蔡州，一夜走了一百多里，靠鹅叫声掩住脚步。",["赶染庆功的红绸","你的手红了一个月。"],["下雪天，睡个好觉","你和吴元济那晚做的事一样，结局不同。"],["为鹅请功","没批。你自己给鹅发了奖。"]],
+[824,"进宫吃顿饭","算命的说工友张韶能坐上御座吃饭。他真带了百来人冲进去，坐下就吃。你四十四岁。",["负责在门口放风","你放到一半自己先跑了。"],["告诉他你今天不饿","你这辈子最正确的一次没胃口。"],["跟着坐上了桌","†菜确实好。张韶说，就到这里了吗。是的，就到这里了。"]]]},
+{y:880,era:"五代",who:"太原戏班的鼓师",c:"#8c1c13",bad:4,say:"我当众看着同事扇了皇帝一耳光，皇帝还说打得好",mate:"李存勖、冯道",pop:"960年宋初只有约97万户",end:"你给皇帝敲过鼓，他入戏太深，没听见收场的锣。",
+n:[[908,"三垂冈","李存勖刚继位，趁大雾奔袭敌营。父亲当年在这里听过一支曲子，说二十年后看他的。",["擂鼓开路","雾里什么都看不见，只有你的鼓点。"],["在雾里坐下歇歇","起来时仗已经打完了。"],["把那支曲子再奏一遍","他听完，没回头，冲了进去。"]],
+[923,"李天下","李存勖当了皇帝，还爱上台唱戏，艺名李天下。他喊了两声自己，挨了伶人一巴掌。",["赶紧把鼓敲响","盖住了尴尬。你是最懂救场的人。"],["躲在鼓后面笑","鼓也跟着抖。"],["问巴掌的算不算加戏","他说算。伶人领了赏。"]],
+[932,"冯道刻书","同届冯道换老板不换工位，趁太平组织把九经刻成雕版。",["转行去刻版","敲鼓的手刻字，节奏特别稳。"],["买一套便宜的回家","书第一次便宜到可以当枕头。"],["问他换这么多老板累不累","他说，老板是流水，书是要留下的。"]]]},
+{y:980,era:"北宋",who:"汴京弹琵琶的歌女",c:"#a4133c",bad:1,say:"他落榜了，我们整条街都高兴坏了",mate:"柳永（约984年）",pop:"1006年在册约1628万口",end:"每年清明，你们姐妹凑钱去看他，路上谁也没哭，都在唱。",
+n:[[1014,"一座太大的宫殿","为了供天书，朝廷盖了玉清昭应宫，两千六百多间，夜里点着蜡烛赶工。",["去工地唱劳军曲","你唱哭了一群木匠，工期又慢了一天。"],["远远看灯火","十几年后一道雷，只剩下两间小殿。"],["问天书写了什么","据说写着皇帝很好。你说那不用问了。"]],
+[1024,"奉旨填词","柳永说忍把浮名，换了浅斟低唱。传说皇帝便说：且去填词。你四十四岁。",["让他给你写专场","那首词一唱，你又红了十年。"],["请他喝一碗不要钱的酒","他喝了，写在了酒碗底下。"],["做块奉旨填词的招牌","他挂出去了，比中进士还显眼。"]],
+[1033,"皇帝的身世","刘太后去世，有人告诉仁宗，生母另有其人。民间传成了狸猫换太子。",["编成一套大鼓书","狸猫是你加的，你对不起那只猫。"],["唱别的","你说人家已经够难过了。"],["替刘太后说句公道话","她厚葬了那位生母，还用水银。仁宗看完也沉默了。"]]]},
+{y:1180,era:"金元之际",who:"丘处机的挑担徒弟",c:"#2f5233",bad:5,say:"师父七十多岁出差，单程三万多里，我挑担",mate:"窝阔台",pop:"1207年金朝在册约4582万口",end:"你走到了雪山那边，学会的只有一句：没有长生的药。",
+n:[[1219,"聘书","成吉思汗派人来山东请丘处机，问有没有长生药。金和宋也请过，他都没去。",["当晚收好行李","两双鞋，一本经，还有一罐咸菜。"],["希望师父再推一次","他看看你，说这次得去。"],["问他到底会不会长生","他敲了你的头，说先学会走路。"]],
+[1222,"雪山见面","走了两年多，终于在大雪山见到大汗。他开口就问药。丘处机说，只有养生的办法，没有长生的药。",["把对话记下来","你手抖得厉害，字像被风吹过。"],["屏住呼吸","大汗居然笑了，说他诚实。"],["补一句早睡少杀人","师父替你说得很委婉，大汗真听进去了一点。"]],
+[1227,"同一年","这一年，成吉思汗和丘处机都走了，前后只差几天。你四十七岁。",["把西游的路写成书","书名也叫西游记，很多人借错了。"],["在白云观扫院子","落叶很多，你扫得很慢。"],["把那张扁担供起来","它走过三万多里，比很多将军都远。"]]]},
+{y:1280,era:"元",who:"旌德县的木匠",c:"#606c38",bad:2,say:"县令让我刻三万个字，刻完他调走了",mate:"吴镇",pop:"1290年在册约5983万人",end:"你刻的每个字都能拆开，唯独日子不能重排。",
+n:[[1298,"三万个木活字","县令王祯要用木头做活字，还设计了会转的字盘。你十八岁，刚出师。",["两年刻完三万个","你一闭眼，满天都是反着的字。"],["坐在转盘上转着玩","你晕了，但提出了改进意见。"],["偷藏一个自己的姓","县志印出来，到处都是你家的姓。"]],
+[1309,"钱又毛了","朝廷发新钞，一两抵旧的五两。你二十九岁，工钱刚结。",["连夜去买木头","木头不会贬值，就是搬着累。"],["把钞票当书签","你夹在农书里，后人找到时比书还贵。"],["刻一枚此钞作废的章","你忍住了没盖，但一直留着。"]],
+[1330,"宫廷菜谱","忽思慧写了《饮膳正要》，教皇帝怎么吃才健康，羊肉能做几十种。",["照着做了一遍","你家的锅从没这么累过。"],["只看养生那几页","先饥而食，食勿令饱。你说这我熟，穷的时候都这样。"],["加一页木匠盒饭","两个馒头一根葱，没被收录。"]]]},
+{y:1380,era:"明初",who:"苏州府衙的书吏",c:"#264653",bad:3,say:"新领导装傻一个月，然后把我们全摸清了",mate:"况钟",pop:"1393年在册约6055万人",end:"你给两百年的公文盖过章，最难忘的是他装傻的那个月。",
+n:[[1414,"麒麟来了","外国送来一只长脖子的动物，满朝说是麒麟现世。你三十四岁。",["写一篇麒麟颂","你没见过，硬是写了八百字。"],["看完图回去睡了","你梦见它在吃你家屋顶的草。"],["说这应该是一种鹿","全场不说话。翰林让你先回去休息。"]],
+[1420,"找唐赛儿","山东女子唐赛儿起事，败了又找不到人，朝廷把各地尼姑都抓来查。",["一个个登记放回","你放得很快，登记得很慢。"],["上报查无此人","本来就没有，你说的是实话。"],["问凭什么只查尼姑","有人小声说，道姑也查了。"]],
+[1430,"况青天到任","况钟当苏州知府，头一个月什么都问，什么都说好。书吏们乐坏了。",["老老实实办差","一个月后他一条条念罪状，没有你的名字。"],["看出他在装","你也装没看出来。高手过招，都没动手。"],["当面问他是不是装的","他看你一眼，把你提成了主簿。"]]]}
+);
+G90.push(
+{y:90,era:"东汉",who:"杨震家的门房",c:"#495057",bad:3,say:"半夜有人送金子，我家老爷说了句话，我失业感拉满",mate:"李固（94年）",pop:"105年在册约5326万人",end:"天知，地知，你知，他知。现在大家都知了。",
+n:[[108,"四知","半夜有人揣着十斤金子来谢杨震：没人知道。他说，天知神知，我知你知。",["送客送到巷口","金子原样带走，你的腰杆忽然直了。"],["假装在打瞌睡","你也知，但他没把你算进去。"],["问能不能改送菜","杨震家连菜都不收，子孙常吃素走路。"]],
+[115,"越走灶越多","虞诩带几千人被羌兵追，每天多挖一倍的灶，吓得对方不敢追。",["负责挖灶","你挖灶的手艺，改变了战局，也改变了你的腰。"],["灶边打个盹","每个灶都是暖的，全军睡得最好的一次。"],["问孙膑不是减灶吗","虞诩说，所以他们也读过书。"]],
+[125,"十九个人","孙程等十九个宦官夜里起事，把废太子扶上皇位，十九人全封了侯。",["赶制十九套侯服","尺寸都对，只是没有人笑得自然。"],["那晚睡得很沉","早上起来皇帝换了，早饭没换。"],["说自己是第二十个","他们数了三遍，很遗憾。"]]]},
+{y:290,era:"东晋",who:"建康城的马车夫",c:"#33658a",bad:5,say:"同事长得太帅，被粉丝围观，累死了。真的",mate:"庾亮、温峤",pop:"280年在册约1616万人",end:"你载过最美的人和最糊涂的宰相，都没收到好评。",
+n:[[312,"看杀卫玠","美男子卫玠来了，满城人堵着路看他，他本来身体就弱，没多久就去世了。",["拼命赶车开路","人墙一层又一层，你的马都脸红了。"],["跟着一起看","你看完沉默了，回家把镜子收了起来。"],["拦住人群说散了","有人往你车里扔水果，你也算红过。"]],
+[324,"皇帝来侦察","明帝自己骑马去看王敦的军营，被追兵发现，留下一条七宝鞭给路人看，脱身了。",["替他指条近路","他跑得很快，你连谢都没听见。"],["蹲路边一起看鞭子","追兵看得入神，你们看了很久。"],["问鞭子归谁","老婆婆说，先到先得。"]],
+[335,"糊涂宰相","王导年纪大了，文件只画圈不看内容，说别人笑我糊涂，将来会怀念我这份糊涂。",["替他看完再画圈","你比他还了解国事，仍是车夫。"],["也学着糊涂","从此你很少绕路，也很少生气。"],["当面问这算不算摸鱼","他说，算。江南就是这么稳下来的。"]]]},
+{y:390,era:"南朝宋",who:"檀道济军中的粮官",c:"#9b2226",bad:5,say:"我们把沙子当米量，演技救了全军",mate:"范晔、拓跋嗣",pop:"464年刘宋在册约469万人",end:"你称过真米和假米，还称过人心，都不太够数。",
+n:[[431,"唱筹量沙","粮吃完了，对面在偷看。檀道济让人夜里大声量沙子，面上盖一层米。你四十一岁。",["数到嗓子哑","一石，两石，三石，你演出了富足感。"],["边量边咽口水","那层真米，是全军最香的道具。"],["故意多报三千石","敌军当场撤了，你说艺术需要夸张。"]],
+[436,"自毁长城","皇帝怕檀道济造反，把他杀了。他摔下头巾说：你这是毁掉自己的长城。",["捡起那块头巾","你藏了很多年，北边的人听说后很高兴。"],["辞官回乡种地","你种的米，再也不用掺沙子。"],["在城门上写他的名字","早上被擦掉，晚上又有人写上。"]],
+[445,"范晔出事","写《后汉书》的同届范晔卷进谋反案。他有句话是，我文章写得真好。",["抢救书稿","少了志的部分，但你保住了最好看的。"],["翻两页就放不下","你看完东汉，又看看窗外，觉得差不多。"],["问他值得吗","他说称情狂言，没什么值不值。"]]]},
+{y:490,era:"北魏",who:"怀朔镇送信的驿卒",c:"#5f0f40",bad:5,say:"跟我一起送快递的同事，后来差点统一北方",mate:"高欢、尔朱荣",pop:"北魏盛时约五百余万户",end:"你送了一辈子信，最重要的那封是一首歌。",
+n:[[524,"六镇闹起来了","边镇的兵没粮没前途，把仓库打开了。你三十四岁，信还没送完。",["信送完再说","收件人已经造反了，还是签收了。"],["骑马绕着走","你绕到了三个省外，路费自理。"],["把信都拆了念给大家听","每封都在说没饭吃，念完没人说话了。"]],
+[534,"一分为二","皇帝跑去了长安，同事高欢另立一个。从此有东魏，也有西魏。",["两边都送","你是当年唯一的跨境物流。"],["住在边界上","你家厨房在东魏，卧室在西魏。"],["写信劝他们别分","两边都回了信：让对方先。"]],
+[546,"《敕勒歌》","高欢围玉壁败了，病着坐起来，让老将唱：天苍苍，野茫茫。他跟着哭了。",["跟着和声","你们都不年轻了，草原也回不去了。"],["听着听着闭上眼","风吹草低，你看见了那年送信的自己。"],["要求再唱一遍","唱了三遍。没有人提打仗的事。"]]]},
+{y:590,era:"初唐",who:"长安铸钱的工匠",c:"#0f5e56",bad:2,say:"你们用的开元通宝，第一锅是我炼的",mate:"李世民、苏定方",pop:"609年在册约4602万人",end:"钱上没有你的名字，但它在好多人手里暖过。",
+n:[[621,"开元通宝","新朝铸新钱，欧阳询写的字，十枚刚好一两。你三十一岁。",["每一枚都称过","从此一钱成了重量单位，你很得意。"],["偷懒睡了一炉","那炉背面多了道月牙，后人编出了美人指甲的传说。"],["问正着念还是转圈念","为这事，后人吵了一千多年。"]],
+[630,"天可汗","突厥平了，各族首领请李世民当天可汗。他爸李渊高兴得弹起了琵琶。",["铸一批纪念币","卖得很好，外国首领也排队。"],["去听太上皇弹琵琶","李世民下场跳舞，跳得比弹得好。"],["问能不能多放几天假","准了。这才是盛世。"]],
+[643,"凌烟阁","皇帝让阎立本画二十四位功臣，挂在阁里，没事就去看看。",["申请画第二十五位","阎立本礼貌地说，墙不够了。"],["在楼下晒太阳","你听见他一个人在楼上，跟画说话。"],["指出有一位画胖了","那位功臣本人来看过，说没画胖。"]]]},
+{y:690,era:"盛唐",who:"酒楼说唱的伶人",c:"#bc4b00",bad:3,say:"三大诗人在我店里打赌谁的歌点播最多",mate:"孟浩然（689年）、王昌龄",pop:"755年在册约5292万人",end:"他们的诗，是你一句一句唱红的。",
+n:[[724,"拉绳子量大地","一行和尚派人到处量太阳的影子，想知道大地有多大。你三十四岁，被借去扶杆。",["扶了一整天没动","你的影子也进了数据，被当作误差剔除。"],["躺在影子里乘凉","那是河南平原上唯一的阴凉。"],["问量出来能干嘛","他想了想，说先量了再说。"]],
+[730,"旗亭画壁","下着小雪，王昌龄、高适、王之涣躲在角落，听歌女唱谁的诗，在墙上画道。",["把三个人的都唱一遍","你是端水的祖师爷。"],["等最漂亮的那位唱","她一开口：黄河远上白云间。王之涣笑翻了。"],["把墙上的道擦掉","三个人同时站了起来，你又给画了回去。"]],
+[756,"散场","潼关破了，宫里的乐工四散。你六十六岁，抱着琵琶往南走。",["一路走一路唱","有人给你饭，有人听到一半哭了。"],["在江南住下来","又是落花时节，偶尔能遇到旧人。"],["不肯给叛军演奏","有位叫雷海青的同行砸了琵琶。你把自己的藏了起来，记住了他。"]]]},
+{y:890,era:"五代",who:"洛阳咸菜铺的老板",c:"#3d405b",bad:5,say:"接过最离谱的一单，是用盐腌皇帝",mate:"石敬瑭、刘知远",pop:"960年宋初只有约97万户",end:"五代的皇帝换得快，你的咸菜放得久。",
+n:[[926,"士兵选老板","李嗣源去平乱，结果被乱兵拥立成了皇帝，他说自己是被迫的。",["给新军送咸菜","咸淡刚好，他们说就跟你了。你赶紧摇头。"],["关门等结果","你算过，一般三天就有新皇帝。"],["问能不能投票","士兵说投过了，用刀投的。"]],
+[934,"哭来的皇位","李从珂被围，登上城楼脱了衣服，指着伤疤大哭，围城的兵哭着倒戈了。",["跟着一起哭","你其实是切了洋葱。那时叫葱。"],["递上一块手帕","他擦完，就往洛阳来了。"],["指出赏钱还没发","他当了皇帝，果然发不出来。"]],
+[947,"那一单","耶律德光占了汴梁，回去路上病死了。天太热，随从只好掏空，填上盐。",["提供了最好的盐","你在账本写：北方客户，大宗。"],["假装没听见订单","这单就算接了，你也不知道怎么开票。"],["问要不要加花椒","全场安静。后来你才知道他是谁。"]]]},
+{y:1290,era:"元",who:"富春江上的渔夫",c:"#1f4e5f",bad:3,say:"有个老头天天坐在山里发呆，后来那叫国宝",mate:"柯九思",pop:"1290年在册约5983万人",end:"画卷烧成了两截，你的小船刚好都在。",
+n:[[1328,"两个首都打起来了","大都和上都各立了一个皇帝，打了一架。你三十八岁，正在收网。",["把鱼运去两边卖","两边都说自己才是正统，都要求打折。"],["江上照样起雾","你说雾一起，哪边都看不见。"],["问能不能轮流当","后来真让了一次位，让的那位很快就没了。"]],
+[1347,"背袋子的老头","快八十岁的黄公望住进山里，袋里装着笔，走到哪坐到哪。",["天天划船载他看山","他画得很慢，你怀疑他忘了开始。"],["陪他一起发呆","你们的沉默，后来成了留白。"],["嫌他画得太淡","他说，山本来就没什么颜色。"]],
+[1350,"先写上名字","画还没完，朋友无用师怕被人抢走，让他先题上自己的名字。",["替他们磨墨","你磨得很慢，想多看两眼。"],["在画里当个小人","船上那一笔，是你。"],["问为什么不送你","他给你也画了一张，你拿去包了鱼。"]]]},
+{y:1390,era:"明",who:"北京城斗蛐蛐的",c:"#6a040f",bad:3,say:"老板爱斗蛐蛐，全国KPI都是抓虫子",mate:"于谦（1398年）、朱瞻基",pop:"1393年在册约6055万人",end:"你养过最贵的虫子，见过最便宜的江山。",
+n:[[1426,"铜缸","汉王造反被抓，侄子宣德皇帝来看他，他伸腿把皇帝绊了一跤。皇帝让人拿铜缸扣住他。",["去搬缸","三百斤。他居然把缸顶起来了。"],["听完捂住膝盖","从此你走路很注意脚下。"],["点评这腿伸得没必要","全北京都这么认为，包括汉王自己。"]],
+[1434,"促织任务","皇帝让苏州进献一千只蟋蟀。一只好虫，抵一匹马。",["熬夜趴在草丛里","你抓到一只好的，取名卷王，它第二天累死了。"],["听它们叫","秋天的晚上，这才是它们的本职工作。"],["偷放走一罐","那晚宫墙外叫得特别响。"]],
+[1457,"夺门","被俘又放回来的老皇帝，趁夜撞开宫门复位了。第一件事，是杀于谦。",["去于谦家门口站着","抄家的人哭了，正屋锁着的只有御赐的东西。"],["把蛐蛐罐都砸了","从那以后你再也没斗过。"],["夜里去给他收尸","有人比你先到了。你们没互相问名字。"]]]},
+{y:1490,era:"正德年间",who:"京城做烟花的",c:"#8c1c13",bad:3,say:"我把老板家点了，老板说好大一棚烟火",mate:"正德皇帝、仇英",pop:"1491年在册约5328万人",end:"你这辈子放过最大的一场烟花，是乾清宫。",
+n:[[1514,"元宵事故","宫里放灯，火药引着了，乾清宫烧了起来。皇帝去豹房路上回头笑：好一棚大烟火。",["拼命提水救火","你跑了四十趟，是全场最认真的人。"],["原地坐下","腿软。你以为自己完了，结果没人找你。"],["问这算不算工伤","管事的说，算天意。"]],
+[1518,"威武大将军","皇帝给自己改名朱寿，封自己当大将军，还给自己发工资。",["给朱将军写贺信","他很满意，又给自己升了一级，叫镇国公。"],["见怪不怪","你说打工人当老板见得多，老板想打工头回见。"],["申请也给自己封个官","衙门说，这得先是皇帝。"]],
+[1524,"左顺门","新皇帝要给亲爸争名分，两百多名官员跪在门外大哭，被打了板子。",["送去跌打药酒","药酒很快卖完了，没有一个人改口。"],["远远听见哭声","你说别人家的爸，管得这么细。"],["问到底叫什么有区别吗","杨慎撑着门喊，仗节死义就在今天。你不敢再问。"]]]},
+{y:1790,era:"嘉道年间",who:"琉璃厂旧书摊的老板",c:"#52489c",bad:4,say:"有本讲世界的书，国内滞销，日本卖疯了",mate:"龚自珍、魏源",pop:"1812年在册约3.6亿人",end:"你把世界摆在摊上，来翻的人不多，来问价的更少。",
+n:[[1813,"有人打进了紫禁城","两百来个天理教徒混进了皇宫，皇子拿鸟枪打退了他们。嘉庆说，从来没有过的事。",["连夜编成小册子","刚印好就被收走了，包括初稿。"],["早早收摊","你发现隔壁卖菜的好久没来了。"],["问守门的去哪了","大家都说，你小点声。"]],
+[1839,"龚自珍辞职","他辞官南下，一路写了三百多首诗，写在纸团里扔进竹篓。",["一路捡纸团","落红不是无情物，那张是你展平的。"],["跟他赏病歪歪的梅花","他说这些树被绑坏了，你听着不像在说树。"],["陪他砸花盆","三百盆梅花都种回了地里。"]],
+[1843,"《海国图志》","魏源写了本书，说要师夷长技。你进了五十套，卖了三套。",["自己先读完","你知道了地球有几大洲，一时睡不着。"],["拿它垫摊子","后来日本商人来，把垫的那本也买走了。"],["在封面写朝廷必读","朝廷没读。很多年后，他们才想起来。"]]]}
+);
+G60.push({y:560,era:"隋",who:"长安县的户籍员",c:"#006d77",bad:3,say:"上门普查，还要对着脸核年龄。人脸识别，我们先干的",mate:"杨广（569年）",pop:"609年在册约4602万人",end:"你数过几千万人，轮到自己时，写了个大概。",
+n:[[585,"大索貌阅","朝廷怕人瞒报年龄逃税，让官吏对着名册，一个个看脸核对。你二十五岁。",["看完一个县的脸","多查出来上千人，你也开始脸盲了。"],["看着差不多就行","有位六十岁的自称三十，你说保养得真好。"],["给瞒报的使眼色","他立刻开始咳嗽，老了二十岁。"]],
+[589,"井里有人","隋军打进建康，陈后主躲进了井里。往上拉时特别沉，原来是三个人。",["帮忙拉绳子","你从此相信，称重这种事要先问人数。"],["坐在井边喝水","没喝几口，听见井里有人说话。"],["问户口算哪边的","统一了，都算你这边的。你得加班了。"]],
+[594,"带着百姓去吃饭","关中大旱，仓里粮食满满，皇帝没开仓，带着百姓去洛阳找饭吃。",["沿路登记人数","你一路数，一路把干粮分给了最小的那几个。"],["跟着队伍慢慢走","皇帝让路给挑担的老人，你也跟着让。"],["问为什么不开仓","†你问得很有道理，李世民后来也这么问。可惜你问早了。"]]]});
+[G60,G70,G80,G90].forEach(g=>g.sort((a,b)=>a.y-b.y));
+/* 开局选单：新增一个年代，就在这里加一行 */
+const GENS=[["60",G60,"早上好，年轻人","……都挺不容易的，注意身体"],["70",G70,"没空惨，你们聊","……行吧，我去接孩子了"],["80",G80,"还有谁比我惨","……当我没说，孩子作业还没改"],["90",G90,"刚学会卷，就35了","……我收藏了，回头看"],["00",C,"我们是最惨的一届","……打扰了，我去上班了"]];
+GENS.forEach(g=>g[1].forEach(d=>d.g=g[0]));
+
+/* 人生画风：按三次选择里最多的那一种 */
+const TYPE={j:["卷王","别人在渡劫，你在给劫难排期。"],t:["躺平家","时代的浪打过来，你刚好躺着，没被打到。"],z:["整顿大师","每个时代都有人问凭什么，这一届是你。"],m:["端水大师","该卷卷，该躺躺，该掀桌掀桌，一样不落。"]};
+const $=document.getElementById("app");
+function el(t,c,x,f){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(f)e.onclick=f;return e}
+function put(...n){$.replaceChildren(...n.filter(Boolean));scrollTo(0,0)}
+const yy=y=>y<10?"00":String(y);
+const load=()=>{try{return JSON.parse(localStorage.getItem("all00")||"[]")}catch(e){return[]}},save=a=>{try{localStorage.setItem("all00",JSON.stringify(a))}catch(e){}};
+let L;
+function theme(c){document.documentElement.style.setProperty("--c",c)}
+/* 脚注，想改措辞改这里 */
+const NOTE="* 本游戏一半正史，一半野史，剩下的是编的。年份和人物多有出处，小人物的经历、台词和结局纯属虚构，部分情节来自传说。图个乐，考试和论文请勿引用。";
+let G=null;
+function pickGen(){G=null;theme("#17162b");const seen=load(),w=el("main","pick");w.append(el("h1",null,"你是哪个后？"),el("p",null,"选好进群，见见历朝历代和你同后的人。"));
+ GENS.forEach(g=>{const n=g[1].filter(d=>seen.includes(d.y)).length,b=el("button","gen",null,()=>room(g)),r=el("span");b.style.background=g[1][g[1].length-1].c;r.append(el("b",null,g[2]),el("small",null,`${g[1].length} 届在线${n?`，已体验 ${n}`:""}`));b.append(el("strong",null,g[0]+"后"),r);w.append(b)});w.append(el("p","fn",NOTE));put(w)}
+function home(){G?room(G):pickGen()}
+function room(g){G=g;const name=g[0]+"后",list=g[1],now=list[list.length-1];theme(now.c);
+ const seen=load(),did=list.filter(d=>seen.includes(d.y)).length,h=el("header","hero");
+ h.append(el("button","back","← 换个年代",pickGen),el("h1",null,`历届${name}，谁才是天选渡劫人`),el("p",null,"选一位进入 TA 的人生，做三次选择。"+(did?`已体验 ${did} / ${list.length} 届。`:"")));
+ const c=el("main","chat");c.append(el("div","sys",`历届${name}交流群（${list.length}人）`));
+ const row=(d,me,t)=>{const b=el("button","msg"+(me?" me":""),null,()=>start(d)),a=el("div","av",yy(d.y)),r=el("div");a.style.background=d.c;r.append(el("small",null,`公元${yy(d.y)}年的${name}，${d.era}${seen.includes(d.y)?" ✓":""}`),el("span","bub",t||d.say));b.append(a,r);return b};
+ c.append(row(now,1));list.slice(0,-1).forEach(d=>c.append(row(d)));c.append(row(now,1,g[3]),el("p","fn dark",NOTE));
+ const k=el("div","dock");k.append(el("button","big","随机投到一届",()=>{const s=load(),q=list.filter(d=>!s.includes(d.y)),w=q.length?q:list;start(w[Math.floor(Math.random()*w.length)])}));
+ put(h,c,k)}
+function frame(i){const s=el("main","life"),t=el("div","top"),d=el("div","dots");for(let k=0;k<3;k++)d.append(el("i",k<i?"on":""));t.append(el("button",null,"← 回群聊",home),d);s.append(t);return s}
+function start(d){G=GENS.find(g=>g[0]===d.g);L={d,i:0,log:[],n:{j:0,t:0,z:0}};document.documentElement.style.setProperty("--c",d.c);
+ const s=frame(0),f=el("div","facts"),o=el("div","foot");[["你的身份",d.who],["同届同学",d.mate],["全国人口",d.pop],["渡劫指数","🔥".repeat(d.bad)]].forEach(([a,b])=>{const r=el("div");r.append(el("span",null,a),el("b",null,b));f.append(r)});
+ o.append(el("button","big","开始渡劫",ask));s.append(el("div","yr",yy(d.y)),el("p","sub",`${d.era}的${d.g}后`),f,o);put(s)}
+function ask(){const q=L.d.n[L.i],s=frame(L.i+1),o=el("div","foot pop");
+ const op=[["j",q[3]],["t",q[4]],["z",q[5]]];for(let i=2;i>0;i--){const k=Math.floor(Math.random()*(i+1));[op[i],op[k]]=[op[k],op[i]]}
+ op.forEach(([k,v])=>o.append(el("button","opt",v[0],()=>answer(k,v))));
+ s.append(el("div","yr",q[0]),el("p","sub",`你 ${q[0]-L.d.y} 岁`),el("h2",null,q[1]),el("p","t",q[2]),o);put(s)}
+function answer(k,v){const q=L.d.n[L.i],dead=v[1][0]==="†",s=frame(L.i+1),r=el("div","res pop"),f=el("div","foot");
+ L.n[k]++;L.log.push([q[0],v[0]]);L.i++;const fin=dead||L.i===3;if(dead)L.dead=q[0]-L.d.y;
+ r.append(el("small",null,`你选了：${v[0]}`),el("div",null,v[1].replace("†","")));if(dead)r.append(el("b",null,`渡劫失败，享年 ${L.dead} 岁。`));
+ f.append(el("button","big",fin?`看我的${L.d.g}后身份卡`:"继续活",fin?finale:ask));s.append(el("div","yr",q[0]),el("p","sub",`你 ${q[0]-L.d.y} 岁`),el("h2",null,q[1]),r,f);put(s)}
+function finale(){const d=L.d,n=L.n,m=Math.max(n.j,n.t,n.z),w=Object.keys(n).filter(k=>n[k]===m);L.type=w.length>1?"m":w[0];
+ if(L.type==="m"&&L.log.length<3)L.type=w[w.length-1];
+ L.age=L.dead||Math.max(d.n[2][0]-d.y+2,58)+Math.floor(Math.random()*16);
+ const seen=load();if(!seen.includes(d.y)){seen.push(d.y);save(seen)}
+ const s=frame(3),im=el("img","pop");im.id="card";im.src=draw();im.alt=`${d.era}${TYPE[L.type][0]}`;
+ s.append(im,el("p","tip",`长按图片保存，发给朋友。已体验 ${G[1].filter(x=>seen.includes(x.y)).length} / ${G[1].length} 届`),el("button","big","回群聊，换一届",home),el("button","big w","这一届重开",()=>start(d)));put(s)}
+function draw(){const d=L.d,ty=TYPE[L.type],W=1080,qr=/^https?:/.test(location.protocol),H=qr?1640:1460,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),F=getComputedStyle(document.documentElement).getPropertyValue("--sans");
+ const T=(s,x,y,z,w,col,al)=>{g.font=`${w} ${z}px ${F}`;g.fillStyle=col;g.textAlign=al||"left";g.fillText(s,x,y)};
+ const wrap=(s,x,y,w,lh)=>{let l="";for(const h of s){if(g.measureText(l+h).width>w&&!"，。、？：".includes(h)){g.fillText(l,x,y);y+=lh;l=h}else l+=h}g.fillText(l,x,y);return y};
+ g.fillStyle=d.c;g.fillRect(0,0,W,H);
+ g.save();g.globalAlpha=.16;T(yy(d.y),W-30,430,d.y<1000?480:400,900,"#fff","right");g.restore();
+ T(`历届${d.g}后身份卡`,70,110,38,700,"#fff");T(`公元${yy(d.y)}年生`,70,215,52,800,"#ffe08a");
+ let z=150;const name=d.era+ty[0];do{g.font=`900 ${z}px ${F}`;z-=4}while(g.measureText(name).width>W-140);T(name,66,385,z,900,"#fff");
+ g.font=`500 40px ${F}`;g.fillStyle="#fff";g.textAlign="left";wrap(ty[1],70,470,W-140,58);
+ const top=540,bh=640;g.fillStyle="#fff";g.beginPath();g.moveTo(90,top);g.arcTo(W-50,top,W-50,top+bh,36);g.arcTo(W-50,top+bh,50,top+bh,36);g.arcTo(50,top+bh,50,top,36);g.arcTo(50,top,W-50,top,36);g.fill();
+ const ink="#17162b",so="#5b5d7c";let y=top+84;T("身份",100,y,34,500,so);T(d.who,250,y,40,700,ink);y+=72;T("同届",100,y,34,500,so);
+ let mz=40;do{g.font=`700 ${mz}px ${F}`;mz-=2}while(g.measureText(d.mate).width>W-350);T(d.mate,250,y,mz+2,700,ink);y+=40;g.fillStyle="#d5d7ea";g.fillRect(100,y,W-200,3);y+=72;
+ for(const[a,s]of L.log){T(a,100,y,40,900,d.c);g.font=`600 40px ${F}`;let q=40;while(g.measureText(s).width>W-350)g.font=`600 ${--q}px ${F}`;g.fillStyle=ink;g.fillText(s,250,y);y+=76}
+ y=top+bh-120;T(L.dead?`渡劫失败，享年 ${L.age} 岁`:d.y>=1960?"渡劫中，剧本未完":`渡劫成功，活到 ${L.age} 岁`,100,y+4,52,900,ink);T(`渡劫指数 ${d.bad}/5`,100,y+66,34,500,so);
+ g.font=`700 42px ${F}`;g.fillStyle="#fff";wrap(L.dead?"你没看到后面的故事，但你确实来过。":d.end,70,top+bh+90,W-140,62);
+ if(qr)try{const k=qrcode(0,"M");k.addData(location.href.split(/[?#]/)[0]);k.make();const n=k.getModuleCount(),S=230,x0=W-70-S,y0=H-70-S,u=S/(n+4);g.fillStyle="#fff";g.fillRect(x0,y0,S,S);g.fillStyle=ink;for(let r=0;r<n;r++)for(let j=0;j<n;j++)if(k.isDark(r,j))g.fillRect(x0+(j+2)*u,y0+(r+2)*u,u+.5,u+.5);T(`你是哪一届的${d.g}后？`,70,H-170,48,900,"#ffe08a");T("长按识别二维码，进群渡劫",70,H-108,36,500,"#fff");T("* 半真半编，图个乐，请勿当史料",70,H-62,26,400,"#ffffffcc")}catch(e){}
+ else T(`你是哪一届的${d.g}后？`,70,H-88,44,900,"#ffe08a"),T("* 半真半编，图个乐，请勿当史料",70,H-38,26,400,"#ffffffcc");
+ return c.toDataURL("image/png")}
+home();
+</script>
+</body></html>
